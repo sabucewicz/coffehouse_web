@@ -14,171 +14,201 @@
   <meta property="og:title" content="Kwiaciarnia — Kawonia Mysłowice">
   <meta property="og:description" content="Bukiety, kompozycje i florystyka na zamówienie w Kawonii.">
   <meta property="og:url" content="https://www.example.com/kwiaciarnia/">
-  <meta property="og:image" content="https://www.example.com/images/aktualnosci/jesienny-bukiet.jpg">
+  <meta property="og:image" content="https://www.example.com/images/bg-florist.jpg">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/styles.css">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Florist",
-    "name": "Kawonia — kwiaciarnia",
-    "telephone": "+48512641607",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Mikołowska 5B",
-      "addressLocality": "Mysłowice",
-      "addressCountry": "PL"
-    },
-    "url": "https://www.example.com/kwiaciarnia/",
-    "openingHoursSpecification": [
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        "opens": "09:00",
-        "closes": "18:00"
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": "Saturday",
-        "opens": "10:00",
-        "closes": "16:00"
-      }
-    ]
-  }
-  </script>
 </head>
-<body class="theme-green">
+<body class="theme-green" data-page="kwiaciarnia">
   <a class="skip-link" href="#main">Przejdź do treści</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <div class="page-bg" aria-hidden="true">
+    <img src="../images/bg-florist.jpg" data-cms-bg="kwiaciarnia" alt="" width="1600" height="900">
+  </div>
 
   <header class="site-header">
     <div class="header-inner">
-      <a class="logo" href="../">
-        <img src="../images/logo-light.svg" alt="" width="64" height="64">
-        <span>kawonia</span>
-      </a>
-      <nav class="site-nav" aria-label="Główne">
+      <div class="brand-cluster">
+        <a class="logo" href="../" aria-label="Kawonia — strona główna">
+          <img class="logo-wordmark" src="../images/wordmark-beige.svg" alt="kawonia" width="220" height="40">
+        </a>
+        <div class="status-pill" data-live-status data-open="true" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-live-status-text>Sprawdzanie godzin…</span>
+        </div>
+      </div>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Główne">
         <ul>
+          <li><a href="../">Start</a></li>
           <li><a href="../aktualnosci/">Aktualności</a></li>
           <li><a href="../o-nas/">O nas</a></li>
           <li><a href="../kwiaciarnia/" aria-current="page">Kwiaciarnia</a></li>
           <li><a href="../kawiarnia/">Kawiarnia</a></li>
           <li><a href="../galeria/">Galeria</a></li>
           <li><a href="../kontakt/">Kontakt</a></li>
-          <li><a href="../rezerwacja/">Rezerwacja</a></li>
+          <li><a class="nav-cta" href="../rezerwacja/">Rezerwacja</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main id="main" class="site-main">
-    <header class="page-intro">
-      <h1>Kwiaciarnia</h1>
-      <p class="lead">Sezonowe bukiety, kompozycje i florystyka na zamówienie. Ceny orientacyjne — finalna wycena zależy od sezonu i wielkości.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="../rezerwacja/">Zarezerwuj bukiet</a>
-        <a class="btn btn-ghost" href="tel:+48512641607">Zadzwoń: 512&nbsp;641&nbsp;607</a>
+    <header class="page-intro glass-panel">
+      <p class="eyebrow">
+        <img class="eyebrow-icon" src="../images/icon-kwiat.svg" alt="" aria-hidden="true">
+        <span>Pracownia florystyczna</span>
+      </p>
+      <h1 data-cms="kwiaciarnia.title">Kwiaciarnia</h1>
+      <p class="lead" data-cms="kwiaciarnia.lead">Sezonowe bukiety, autorskie kompozycje i florystyka na zamówienie. Ceny orientacyjne — finalna wycena zależy od doboru kwiatów i wielkości.</p>
+      <div class="hero-actions" style="margin-bottom:0">
+        <a class="btn btn-primary" href="../rezerwacja/?type=bukiet">Zamów bukiet</a>
+        <a class="btn btn-ghost" href="tel:+48512641607">Zadzwoń: 512 641 607</a>
       </div>
     </header>
 
-    <!-- TODO: potwierdź ceny i pozycje z klientką -->
-    <section class="section menu-board" aria-labelledby="menu-heading">
-      <h2 id="menu-heading" class="visually-hidden">Menu</h2>
-      <div class="menu-grid">
+    <section class="configurator-card glass-panel reveal" data-bouquet-configurator aria-labelledby="config-heading">
+      <div class="section-header" style="margin-bottom:1.15rem">
         <div>
-          <h2>Bukiety</h2>
-          <ul class="price-list">
-            <li>
-              <span class="item-name">Bukiet sezonowy mały</span>
-              <span class="item-dots" aria-hidden="true"></span>
-              <span class="item-price">od 80&nbsp;zł</span>
-            </li>
-            <li>
-              <span class="item-name">Bukiet sezonowy średni</span>
-              <span class="item-dots" aria-hidden="true"></span>
-              <span class="item-price">od 120&nbsp;zł</span>
-            </li>
-            <li>
-              <span class="item-name">Bukiet premium</span>
-              <span class="item-dots" aria-hidden="true"></span>
-              <span class="item-price">od 180&nbsp;zł</span>
-            </li>
-            <li>
-              <span class="item-name">Bukiet okolicznościowy</span>
-              <span class="item-dots" aria-hidden="true"></span>
-              <span class="item-price">od 150&nbsp;zł</span>
-            </li>
-          </ul>
+          <p class="eyebrow">Szybki konfigurator</p>
+          <h2 id="config-heading" style="margin-bottom:0">Zaplanuj swój bukiet lub kompozycję</h2>
+        </div>
+      </div>
 
-          <h2>Kompozycje</h2>
-          <ul class="price-list">
-            <li>
-              <span class="item-name">Kompozycja w pudełku</span>
-              <span class="item-dots" aria-hidden="true"></span>
-              <span class="item-price">od 120&nbsp;zł</span>
-            </li>
-            <li>
-              <span class="item-name">Kompozycja w doniczce</span>
-              <span class="item-dots" aria-hidden="true"></span>
-              <span class="item-price">od 90&nbsp;zł</span>
-            </li>
-            <li>
-              <span class="item-name">Dekoracja stołu</span>
-              <span class="item-dots" aria-hidden="true"></span>
-              <span class="item-price">od 100&nbsp;zł</span>
-            </li>
-            <li>
-              <span class="item-name">Wieniec / obręcz</span>
-              <span class="item-dots" aria-hidden="true"></span>
-              <span class="item-price">od 140&nbsp;zł</span>
-            </li>
-          </ul>
+      <div class="configurator-grid">
+        <div>
+          <div class="config-group" data-config-group="kind">
+            <span class="config-label">1. Rodzaj</span>
+            <div class="chip-row">
+              <button type="button" class="choice-chip is-selected" data-label="Bukiet sezonowy" data-type="bukiet" data-price="80" aria-pressed="true">Bukiet sezonowy</button>
+              <button type="button" class="choice-chip" data-label="Kompozycja w pudełku" data-type="bukiet" data-price="120" aria-pressed="false">Flowerbox</button>
+              <button type="button" class="choice-chip" data-label="Kompozycja w doniczce" data-type="bukiet" data-price="90" aria-pressed="false">W doniczce</button>
+              <button type="button" class="choice-chip" data-label="Wieniec / obręcz z mchem" data-type="florystyka" data-price="140" aria-pressed="false">Wieniec / obręcz</button>
+            </div>
+          </div>
+
+          <div class="config-group" data-config-group="size">
+            <span class="config-label">2. Rozmiar</span>
+            <div class="chip-row">
+              <button type="button" class="choice-chip" data-label="Mały" data-delta="0" aria-pressed="false">Mały</button>
+              <button type="button" class="choice-chip is-selected" data-label="Średni" data-delta="40" aria-pressed="true">Średni</button>
+              <button type="button" class="choice-chip" data-label="Premium / Bogaty" data-delta="100" aria-pressed="false">Premium</button>
+            </div>
+          </div>
+
+          <div class="config-group" data-config-group="palette">
+            <span class="config-label">3. Kolorystyka</span>
+            <div class="chip-row">
+              <button type="button" class="choice-chip is-selected" aria-pressed="true">Zieleń i beż Kawonii</button>
+              <button type="button" class="choice-chip" aria-pressed="false">Ciepłe jesienne barwy</button>
+              <button type="button" class="choice-chip" aria-pressed="false">Delikatne pastele</button>
+              <button type="button" class="choice-chip" aria-pressed="false">Klasyczna czerwień</button>
+            </div>
+          </div>
+
+          <div class="config-group" data-config-group="occasion">
+            <span class="config-label">4. Okazja</span>
+            <div class="chip-row">
+              <button type="button" class="choice-chip is-selected" aria-pressed="true">Prezent / bez okazji</button>
+              <button type="button" class="choice-chip" aria-pressed="false">Urodziny / jubileusz</button>
+              <button type="button" class="choice-chip" aria-pressed="false">Ślub / event</button>
+              <button type="button" class="choice-chip" aria-pressed="false">Do wnętrza / domu</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="config-summary">
+          <span class="config-label" style="margin-bottom:0.2rem">Orientacyjna wycena</span>
+          <p class="config-summary-price" data-config-price>od 120 zł</p>
+          <p class="config-summary-details" data-config-details>Bukiet sezonowy (średni), paleta: Zieleń i beż Kawonii, okazja: Prezent / bez okazji.</p>
+          <a class="btn btn-primary" data-config-cta data-base-href="../rezerwacja/" href="../rezerwacja/?type=bukiet" style="width:100%">Przekaż do rezerwacji</a>
+        </aside>
+      </div>
+    </section>
+
+    <div class="filter-pills" data-menu-filter-bar="#florist-menu" role="group" aria-label="Filtruj ofertę kwiaciarni">
+      <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">Wszystko</button>
+      <button type="button" class="filter-pill" data-filter="bukiety" aria-pressed="false">Bukiety</button>
+      <button type="button" class="filter-pill" data-filter="kompozycje" aria-pressed="false">Kompozycje</button>
+      <button type="button" class="filter-pill" data-filter="rosliny" aria-pressed="false">Rośliny</button>
+      <button type="button" class="filter-pill" data-filter="zamowienie" aria-pressed="false">Na zamówienie</button>
+    </div>
+
+    <section id="florist-menu" class="section menu-board glass-panel" aria-labelledby="menu-heading">
+      <h2 id="menu-heading" class="visually-hidden">Cennik kwiaciarni</h2>
+      <div class="menu-grid" data-cms-menu="kwiaciarnia">
+        <div>
+          <div class="menu-category" data-category="bukiety">
+            <h2>Bukiety</h2>
+            <ul class="price-list">
+              <li><span class="item-name">Bukiet sezonowy mały</span><span class="item-dots" aria-hidden="true"></span><span class="item-price">od 80 zł</span></li>
+              <li><span class="item-name">Bukiet sezonowy średni</span><span class="item-dots" aria-hidden="true"></span><span class="item-price">od 120 zł</span></li>
+              <li><span class="item-name">Bukiet premium</span><span class="item-dots" aria-hidden="true"></span><span class="item-price">od 180 zł</span></li>
+              <li><span class="item-name">Bukiet okolicznościowy</span><span class="item-dots" aria-hidden="true"></span><span class="item-price">od 150 zł</span></li>
+            </ul>
+          </div>
+
+          <div class="menu-category" data-category="kompozycje">
+            <h2>Kompozycje</h2>
+            <ul class="price-list">
+              <li><span class="item-name">Kompozycja w pudełku (flowerbox)</span><span class="item-dots" aria-hidden="true"></span><span class="item-price">od 120 zł</span></li>
+              <li><span class="item-name">Kompozycja w doniczce / osłonce</span><span class="item-dots" aria-hidden="true"></span><span class="item-price">od 90 zł</span></li>
+              <li><span class="item-name">Dekoracja stołu</span><span class="item-dots" aria-hidden="true"></span><span class="item-price">od 100 zł</span></li>
+              <li><span class="item-name">Wieniec / obręcz z mchem</span><span class="item-dots" aria-hidden="true"></span><span class="item-price">od 140 zł</span></li>
+            </ul>
+          </div>
         </div>
 
         <div>
-          <h2>Rośliny</h2>
-          <ul class="price-list">
-            <li>
-              <span class="item-name">Roślina doniczkowa mała</span>
-              <span class="item-dots" aria-hidden="true"></span>
-              <span class="item-price">od 35&nbsp;zł</span>
-            </li>
-            <li>
-              <span class="item-name">Roślina doniczkowa średnia</span>
-              <span class="item-dots" aria-hidden="true"></span>
-              <span class="item-price">od 55&nbsp;zł</span>
-            </li>
-            <li>
-              <span class="item-name">Sukulenty / zestaw</span>
-              <span class="item-dots" aria-hidden="true"></span>
-              <span class="item-price">od 40&nbsp;zł</span>
-            </li>
-          </ul>
+          <div class="menu-category" data-category="rosliny">
+            <h2>Rośliny</h2>
+            <ul class="price-list">
+              <li><span class="item-name">Roślina doniczkowa mała</span><span class="item-dots" aria-hidden="true"></span><span class="item-price">od 35 zł</span></li>
+              <li><span class="item-name">Roślina doniczkowa średnia</span><span class="item-dots" aria-hidden="true"></span><span class="item-price">od 55 zł</span></li>
+              <li><span class="item-name">Sukulenty / zestaw w ceramice</span><span class="item-dots" aria-hidden="true"></span><span class="item-price">od 40 zł</span></li>
+            </ul>
+          </div>
 
-          <h2>Na zamówienie</h2>
-          <ul class="price-list">
-            <li>
-              <span class="item-name">Florystyka ślubna</span>
-              <span class="item-dots" aria-hidden="true"></span>
-              <span class="item-price">wycena</span>
-              <span class="item-note">Bukiet panny młodej, butonierki, dekoracje sali.</span>
-            </li>
-            <li>
-              <span class="item-name">Jubileusze i eventy</span>
-              <span class="item-dots" aria-hidden="true"></span>
-              <span class="item-price">wycena</span>
-            </li>
-            <li>
-              <span class="item-name">Wieńce okolicznościowe</span>
-              <span class="item-dots" aria-hidden="true"></span>
-              <span class="item-price">wycena</span>
-            </li>
-            <li>
-              <span class="item-name">Dostawa lokalna</span>
-              <span class="item-dots" aria-hidden="true"></span>
-              <span class="item-price">do ustalenia</span>
-            </li>
-          </ul>
+          <div class="menu-category" data-category="zamowienie">
+            <h2>Na zamówienie</h2>
+            <ul class="price-list">
+              <li>
+                <span class="item-name">Florystyka ślubna</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">wycena</span>
+                <span class="item-note">Bukiet panny młodej, butonierki, dekoracje sali i stołów.</span>
+              </li>
+              <li><span class="item-name">Jubileusze i eventy</span><span class="item-dots" aria-hidden="true"></span><span class="item-price">wycena</span></li>
+              <li><span class="item-name">Wieńce i kompozycje okolicznościowe</span><span class="item-dots" aria-hidden="true"></span><span class="item-price">wycena</span></li>
+              <li><span class="item-name">Dostawa lokalna (Mysłowice i okolice)</span><span class="item-dots" aria-hidden="true"></span><span class="item-price">do ustalenia</span></li>
+            </ul>
+          </div>
         </div>
+      </div>
+    </section>
+
+    <section class="section reveal" aria-labelledby="florist-samples-heading">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Nasze kompozycje</p>
+          <h2 id="florist-samples-heading">Wybrane realizacje z pracowni</h2>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="../galeria/">Więcej w galerii</a>
+      </div>
+
+      <div class="photo-grid" data-gallery-grid>
+        <figure class="gallery-card" data-category="kwiaty" tabindex="0">
+          <img src="../images/galeria/kompozycja-bursztynowe-roze.jpg" alt="Kompozycja z bursztynowych róż" width="600" height="750" loading="lazy">
+          <figcaption><span>Bursztynowe róże i eukaliptus</span></figcaption>
+        </figure>
+        <figure class="gallery-card" data-category="kwiaty" tabindex="0">
+          <img src="../images/galeria/kompozycja-dalie.jpg" alt="Kompozycja z daliami" width="600" height="750" loading="lazy">
+          <figcaption><span>Jesienna kompozycja z daliami</span></figcaption>
+        </figure>
+        <figure class="gallery-card" data-category="kwiaty" tabindex="0">
+          <img src="../images/galeria/sukulenty-doniczka.jpg" alt="Sukulenty w ceramice" width="600" height="750" loading="lazy">
+          <figcaption><span>Sukulenty w ceramice</span></figcaption>
+        </figure>
       </div>
     </section>
   </main>
@@ -186,16 +216,19 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div>
-        <p class="footer-brand">kawonia</p>
+        <img class="footer-wordmark" src="../images/wordmark-beige.svg" alt="kawonia" width="180" height="33">
         <p class="footer-meta">
-          Mikołowska 5B, Mysłowice<br>
-          Kawiarnia: <a href="tel:+48530521801">530&nbsp;521&nbsp;801</a><br>
-          Kwiaty: <a href="tel:+48512641607">512&nbsp;641&nbsp;607</a>
+          <span data-cms="global.address">Mikołowska 5B, Mysłowice</span><br>
+          Kawiarnia: <a href="tel:+48530521801" data-cms="global.phoneCafe">530 521 801</a> ·
+          Kwiaty: <a href="tel:+48512641607" data-cms="global.phoneFlowers">512 641 607</a><br>
+          E-mail: <a href="mailto:kawonia.myslowice@gmail.com" data-cms="global.email">kawonia.myslowice@gmail.com</a>
         </p>
       </div>
       <nav class="footer-nav" aria-label="Stopka">
         <ul>
+          <li><a href="../">Start</a></li>
           <li><a href="../aktualnosci/">Aktualności</a></li>
+          <li><a href="../o-nas/">O nas</a></li>
           <li><a href="../kawiarnia/">Kawiarnia</a></li>
           <li><a href="../kwiaciarnia/">Kwiaciarnia</a></li>
           <li><a href="../galeria/">Galeria</a></li>
@@ -203,10 +236,11 @@
           <li><a href="../rezerwacja/">Rezerwacja</a></li>
         </ul>
       </nav>
-      <p class="footer-copy">© Kawonia Mysłowice</p>
+      <p class="footer-copy">© Kawonia Mysłowice · Kawiarnia Florystyczna</p>
     </div>
   </footer>
 
+  <script type="module" src="../js/firebase-cms.js"></script>
   <script src="../js/main.js" defer></script>
 </body>
 </html>

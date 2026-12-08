@@ -14,123 +14,171 @@
   <meta property="og:title" content="Rezerwacja — Kawonia Mysłowice">
   <meta property="og:description" content="Formularz rezerwacji stolika, bukietu lub florystyki na okazję.">
   <meta property="og:url" content="https://www.example.com/rezerwacja/">
-  <meta property="og:image" content="https://www.example.com/images/logo.svg">
+  <meta property="og:image" content="https://www.example.com/images/hero-kawonia.jpg">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/styles.css">
 </head>
-<body class="theme-beige">
+<body class="theme-beige" data-page="rezerwacja">
   <a class="skip-link" href="#main">Przejdź do treści</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <div class="page-bg" aria-hidden="true">
+    <img src="../images/bg-cafe.jpg" data-cms-bg="rezerwacja" alt="" width="1600" height="900">
+  </div>
 
   <header class="site-header">
     <div class="header-inner">
-      <a class="logo" href="../">
-        <img src="../images/logo.svg" alt="" width="64" height="64">
-        <span>kawonia</span>
-      </a>
-      <nav class="site-nav" aria-label="Główne">
+      <div class="brand-cluster">
+        <a class="logo" href="../" aria-label="Kawonia — strona główna">
+          <img class="logo-wordmark" src="../images/wordmark-green.svg" alt="kawonia" width="220" height="40">
+        </a>
+        <div class="status-pill" data-live-status data-open="true" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-live-status-text>Sprawdzanie godzin…</span>
+        </div>
+      </div>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Główne">
         <ul>
+          <li><a href="../">Start</a></li>
           <li><a href="../aktualnosci/">Aktualności</a></li>
           <li><a href="../o-nas/">O nas</a></li>
           <li><a href="../kwiaciarnia/">Kwiaciarnia</a></li>
           <li><a href="../kawiarnia/">Kawiarnia</a></li>
           <li><a href="../galeria/">Galeria</a></li>
           <li><a href="../kontakt/">Kontakt</a></li>
-          <li><a href="../rezerwacja/" aria-current="page">Rezerwacja</a></li>
+          <li><a class="nav-cta" href="../rezerwacja/" aria-current="page">Rezerwacja</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main id="main" class="site-main">
-    <header class="page-intro">
-      <h1>Rezerwacja</h1>
-      <!-- TODO: adjust reservation intro -->
-      <p class="lead">Zarezerwuj stolik albo zamów bukiet i florystykę na okazję. Oddzwonimy, żeby potwierdzić szczegóły.</p>
+    <header class="page-intro glass-panel">
+      <p class="eyebrow">
+        <img class="eyebrow-icon" src="../images/logo.svg" alt="" aria-hidden="true">
+        <span>Stoliki i zamówienia</span>
+      </p>
+      <h1 data-cms="rezerwacja.title">Rezerwacja</h1>
+      <p class="lead" data-cms="rezerwacja.lead">Zarezerwuj stolik w kawiarni albo zamów bukiet i florystykę na okazję. Oddzwonimy, żeby potwierdzić szczegóły.</p>
     </header>
 
-    <form class="form" id="reservation-form" novalidate>
-      <!-- Honeypot — leave empty -->
-      <div class="honeypot" aria-hidden="true">
-        <label>Strona www
-          <input type="text" name="website" tabindex="-1" autocomplete="off">
-        </label>
-      </div>
+    <div class="bento-grid">
+      <section class="form-shell glass-panel bento-span-7">
+        <form class="form" id="reservation-form" novalidate>
+          <!-- Honeypot — leave empty -->
+          <div class="honeypot" aria-hidden="true">
+            <label>Strona www
+              <input type="text" name="website" tabindex="-1" autocomplete="off">
+            </label>
+          </div>
 
-      <label>
-        Rodzaj rezerwacji
-        <select name="type" required autocomplete="off">
-          <option value="">Wybierz…</option>
-          <option value="stolik">Stolik</option>
-          <option value="bukiet">Bukiet</option>
-          <option value="florystyka">Florystyka na okazję</option>
-        </select>
-      </label>
+          <div>
+            <span class="config-label">Szybki wybór rodzaju zgłoszenia</span>
+            <div class="chip-row" style="margin-bottom:0.85rem">
+              <button type="button" class="choice-chip" data-reservation-type-pill="stolik" aria-pressed="false">Stolik w kawiarni</button>
+              <button type="button" class="choice-chip" data-reservation-type-pill="bukiet" aria-pressed="false">Bukiet na odbiór</button>
+              <button type="button" class="choice-chip" data-reservation-type-pill="florystyka" aria-pressed="false">Florystyka na okazję</button>
+            </div>
+          </div>
 
-      <label>
-        Imię i nazwisko
-        <input type="text" name="name" required autocomplete="name" maxlength="120">
-      </label>
+          <label>
+            Rodzaj rezerwacji
+            <select name="type" required autocomplete="off">
+              <option value="">Wybierz…</option>
+              <option value="stolik">Stolik w kawiarni</option>
+              <option value="bukiet">Bukiet na odbiór</option>
+              <option value="florystyka">Florystyka na okazję</option>
+            </select>
+          </label>
 
-      <div class="form-row two">
-        <label>
-          Telefon
-          <input type="tel" name="phone" required autocomplete="tel" inputmode="tel" maxlength="30">
-        </label>
-        <label>
-          E-mail
-          <input type="email" name="email" required autocomplete="email" maxlength="120">
-        </label>
-      </div>
+          <label>
+            Imię i nazwisko
+            <input type="text" name="name" required autocomplete="name" maxlength="120" placeholder="Np. Anna Kowalska">
+          </label>
 
-      <div class="form-row two">
-        <label>
-          Data
-          <input type="date" name="date" required autocomplete="off">
-        </label>
-        <label>
-          Godzina
-          <input type="time" name="time" required autocomplete="off">
-        </label>
-      </div>
+          <div class="form-row two">
+            <label>
+              Telefon
+              <input type="tel" name="phone" required autocomplete="tel" inputmode="tel" maxlength="30" placeholder="Np. 500 000 000">
+            </label>
+            <label>
+              E-mail
+              <input type="email" name="email" required autocomplete="email" maxlength="120" placeholder="anna@example.com">
+            </label>
+          </div>
 
-      <label>
-        Liczba osób
-        <span class="hint">Przy bukiecie lub florystyce możesz wpisać 1.</span>
-        <input type="number" name="guests" required min="1" max="30" value="2" inputmode="numeric">
-      </label>
+          <div class="form-row two">
+            <label>
+              Data
+              <input type="date" name="date" required autocomplete="off">
+            </label>
+            <label>
+              Godzina
+              <input type="time" name="time" required autocomplete="off">
+            </label>
+          </div>
 
-      <label>
-        Uwagi
-        <textarea name="notes" maxlength="1000" placeholder="Np. okazja, preferencje kwiatów, alergie…"></textarea>
-      </label>
+          <label>
+            Liczba osób
+            <span class="hint">Przy zamówieniu bukietu lub florystyki możesz zostawić 1.</span>
+            <input type="number" name="guests" required min="1" max="30" value="2" inputmode="numeric">
+          </label>
 
-      <div class="form-actions">
-        <button class="btn btn-primary" type="submit">Wyślij rezerwację</button>
-      </div>
+          <label>
+            Uwagi
+            <textarea name="notes" maxlength="1000" placeholder="Np. okazja, preferowane kwiaty, godziny odbioru, alergie…"></textarea>
+          </label>
 
-      <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
-    </form>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Wyślij rezerwację</button>
+          </div>
 
-    <p class="form-aside">
-      Możesz też zadzwonić:
-      kawiarnia <a href="tel:+48530521801">530&nbsp;521&nbsp;801</a>,
-      kwiaty <a href="tel:+48512641607">512&nbsp;641&nbsp;607</a>.
-    </p>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <aside class="widget-card glass-panel bento-span-5" style="align-self:start">
+        <div>
+          <p class="eyebrow">Kontakt bezpośredni</p>
+          <h2>Szybka rozmowa?</h2>
+          <p style="opacity:0.88" data-cms="rezerwacja.asideNote">Wolisz zadzwonić lub potwierdzić bukiet na ten sam dzień? Jesteśmy pod telefonem w godzinach otwarcia lokalu.</p>
+          <ul class="contact-list" style="margin-top:1.25rem">
+            <li>
+              <strong>Stoliki i kawa</strong>
+              <a href="tel:+48530521801" data-cms="global.phoneCafe">530 521 801</a>
+            </li>
+            <li>
+              <strong>Bukiety i florystyka</strong>
+              <a href="tel:+48512641607" data-cms="global.phoneFlowers">512 641 607</a>
+            </li>
+            <li>
+              <strong>Adres</strong>
+              <span data-cms="global.address">Mikołowska 5B, Mysłowice</span>
+            </li>
+          </ul>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="../kwiaciarnia/">Skonfiguruj bukiet wcześniej</a>
+      </aside>
+    </div>
   </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
       <div>
-        <p class="footer-brand">kawonia</p>
+        <img class="footer-wordmark" src="../images/wordmark-green.svg" alt="kawonia" width="180" height="33">
         <p class="footer-meta">
-          Mikołowska 5B, Mysłowice<br>
-          Kawiarnia: <a href="tel:+48530521801">530&nbsp;521&nbsp;801</a><br>
-          Kwiaty: <a href="tel:+48512641607">512&nbsp;641&nbsp;607</a>
+          <span data-cms="global.address">Mikołowska 5B, Mysłowice</span><br>
+          Kawiarnia: <a href="tel:+48530521801" data-cms="global.phoneCafe">530 521 801</a> ·
+          Kwiaty: <a href="tel:+48512641607" data-cms="global.phoneFlowers">512 641 607</a><br>
+          E-mail: <a href="mailto:kawonia.myslowice@gmail.com" data-cms="global.email">kawonia.myslowice@gmail.com</a>
         </p>
       </div>
       <nav class="footer-nav" aria-label="Stopka">
         <ul>
+          <li><a href="../">Start</a></li>
           <li><a href="../aktualnosci/">Aktualności</a></li>
+          <li><a href="../o-nas/">O nas</a></li>
           <li><a href="../kawiarnia/">Kawiarnia</a></li>
           <li><a href="../kwiaciarnia/">Kwiaciarnia</a></li>
           <li><a href="../galeria/">Galeria</a></li>
@@ -138,10 +186,11 @@
           <li><a href="../rezerwacja/">Rezerwacja</a></li>
         </ul>
       </nav>
-      <p class="footer-copy">© Kawonia Mysłowice</p>
+      <p class="footer-copy">© Kawonia Mysłowice · Kawiarnia Florystyczna</p>
     </div>
   </footer>
 
+  <script type="module" src="../js/firebase-cms.js"></script>
   <script src="../js/main.js" defer></script>
 </body>
 </html>

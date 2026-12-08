@@ -1,0 +1,206 @@
+{
+  "global": {
+    "brandName": "kawonia",
+    "address": "Mikołowska 5B, Mysłowice",
+    "phoneCafe": "530 521 801",
+    "phoneFlowers": "512 641 607",
+    "email": "kawonia.myslowice@gmail.com",
+    "instagramUrl": "https://www.instagram.com/kawonia.myslowice/",
+    "facebookUrl": "https://www.facebook.com/kawonia.myslowice",
+    "openingHours": [
+      { "day": 1, "label": "Poniedziałek", "hours": "9:00 – 18:00", "opens": "09:00", "closes": "18:00" },
+      { "day": 2, "label": "Wtorek", "hours": "9:00 – 18:00", "opens": "09:00", "closes": "18:00" },
+      { "day": 3, "label": "Środa", "hours": "9:00 – 18:00", "opens": "09:00", "closes": "18:00" },
+      { "day": 4, "label": "Czwartek", "hours": "9:00 – 18:00", "opens": "09:00", "closes": "18:00" },
+      { "day": 5, "label": "Piątek", "hours": "9:00 – 18:00", "opens": "09:00", "closes": "18:00" },
+      { "day": 6, "label": "Sobota", "hours": "10:00 – 16:00", "opens": "10:00", "closes": "16:00" },
+      { "day": 0, "label": "Niedziela", "hours": "zamknięte", "opens": null, "closes": null }
+    ],
+    "backgrounds": {
+      "home": "images/bg-cafe.jpg",
+      "aktualnosci": "images/bg-florist.jpg",
+      "onas": "images/bg-cafe.jpg",
+      "kawiarnia": "images/bg-cafe.jpg",
+      "kwiaciarnia": "images/bg-florist.jpg",
+      "galeria": "images/bg-cafe.jpg",
+      "kontakt": "images/bg-florist.jpg",
+      "rezerwacja": "images/bg-cafe.jpg"
+    },
+    "promo": {
+      "enabled": true,
+      "id": "2026-10-jesien",
+      "eyebrow": "Sezon w Kawonii",
+      "title": "Jesienne bukiety i tarty dnia",
+      "text": "Kasztany, suszone kwiaty i ciepła kawa na spokojne popołudnie przy Mikołowskiej 5B.",
+      "image": "images/aktualnosci/kwiaty-kawa-zielone.jpg",
+      "imageAlt": "Bukiet kwiatów i filiżanka cappuccino w Kawonii",
+      "href": "aktualnosci/",
+      "cta": "Zobacz ofertę"
+    }
+  },
+  "home": {
+    "eyebrow": "Kawiarnia Florystyczna · Mysłowice",
+    "title": "Kawa i kwiaty pod jednym dachem",
+    "lead": "Spokojna kawiarnia na poranne espresso oraz pracownia florystyczna z bukietami na każdą okazję. Zatrzymaj się na chwilę lub zabierz bukiet do domu.",
+    "heroImage": "images/hero-kawonia.jpg",
+    "heroImageAlt": "Bukiet róż z eukaliptusem i filiżanka kawy flat white w Kawonii",
+    "heroBadgeTitle": "Mikołowska 5B, Mysłowice",
+    "heroBadgeSubtitle": "Dwie strefy: Kawiarnia & Kwiaciarnia",
+    "cafeTileTitle": "Kawiarnia",
+    "cafeTileDesc": "Specialty espresso, aksamitne latte, lemoniady rzemieślnicze i domowe tarty przygotowywane na miejscu.",
+    "cafeTileImage": "images/galeria/kubki-kawonia.jpg",
+    "floristTileTitle": "Kwiaciarnia",
+    "floristTileDesc": "Sezonowe bukiety wiązane na zamówienie, kompozycje w pudełkach, rośliny doniczkowe i oprawa okolicznościowa.",
+    "floristTileImage": "images/bg-florist.jpg"
+  },
+  "aktualnosci": {
+    "eyebrow": "Październik · Sezon jesienny",
+    "title": "Jesień w Kawonii",
+    "lead": "Ciepłe odcienie, kasztany, suszone kwiaty i zapach świeżo mielonej kawy. To czas na spokojne popołudnia przy stole i kompozycje, które rozjaśniają chłodniejsze dni.",
+    "body": "W kwiaciarni tworzymy jesienne bukiety i wieńce — mech, orzechy, kremowe róże, dalie i kale. W kawiarni czekają sezonowe tarty, wypieki dnia oraz klasyki z ekspresu.",
+    "photo": "images/aktualnosci/kwiaty-kawa-zielone.jpg",
+    "photoAlt": "Kwiaty i kawa Kawonii na zielonym tle",
+    "offers": [
+      "Jesienne bukiety i kompozycje w doniczce — od ręki i na zamówienie",
+      "Dekoracje z mchem i suszem — idealne na prezent lub do wnętrza",
+      "Tarty owocowe, mini tartaletki i ciasta dnia — pytaj przy barze",
+      "Kawa na wynos w kubkach Kawonii lub spokojny odpoczynek przy stoliku"
+    ]
+  },
+  "onas": {
+    "eyebrow": "Nasza historia",
+    "title": "Miejsce, w którym czas płynie wolniej",
+    "lead": "Kawonia powstała z prostej idei: połączyć aromat świeżej kawy i piękno naturalnych kwiatów w jednym przytulnym lokalu w Mysłowicach.",
+    "photo": "images/galeria/kawa-taras.jpg",
+    "photoAlt": "Filiżanka kawy na stoliku w Kawonii obok rośliny",
+    "storyTitle": "Dwa światy pod jednym dachem",
+    "storyParagraphs": [
+      "Prowadzimy kawiarnię i kwiaciarnię przy ul. Mikołowskiej 5B. Rano zaparzamy espresso, spieniamy mleko do cappuccino i kroimy świeże tarty, a tuż obok komponujemy sezonowe bukiety, flowerboxy i dekoracje na wyjątkowe chwile.",
+      "Stawiamy na lokalność, sezonowość i przyjazną atmosferę, w której możesz zwolnić. Wpadnij na rozmowę przy stoliku, po kwiaty dla bliskiej osoby — albo po jedno i drugie."
+    ]
+  },
+  "kawiarnia": {
+    "title": "Kawiarnia",
+    "lead": "Spokojne miejsce na kawę i rozmowę — w otoczeniu świeżych kwiatów. Zarezerwuj stolik lub wpadnij bez zapowiedzi.",
+    "loyaltyTitle": "Karta stałego klienta",
+    "loyaltyDesc": "Za zakup kawy otrzymujesz 1 pieczątkę. Piąta kawa — 50% taniej, dziesiąta — gratis! Kliknij pola poniżej, aby przetestować zbieranie pieczątek.",
+    "categories": [
+      {
+        "id": "kawa",
+        "name": "Kawa",
+        "items": [
+          { "name": "Espresso", "price": "9 zł", "note": "Klasyczny podwójny lub pojedynczy shot z naszej mieszanki.", "tag": "" },
+          { "name": "Americano", "price": "11 zł", "note": "", "tag": "" },
+          { "name": "Cappuccino", "price": "14 zł", "note": "Aksamitna mleczna pianka — dostępne także mleko roślinne.", "tag": "Bestseller" },
+          { "name": "Latte", "price": "15 zł", "note": "", "tag": "" },
+          { "name": "Flat white", "price": "15 zł", "note": "Podwójne espresso i mikropianka.", "tag": "Polecamy" },
+          { "name": "Cortado", "price": "13 zł", "note": "", "tag": "" }
+        ]
+      },
+      {
+        "id": "napoje",
+        "name": "Napoje",
+        "items": [
+          { "name": "Herbata liściasta", "price": "10 zł", "note": "Wybór smaków sezonowych i klasycznych.", "tag": "" },
+          { "name": "Kakao", "price": "12 zł", "note": "", "tag": "" },
+          { "name": "On Lemon / Icebata / napój dnia", "price": "12 zł", "note": "Naturalne lemoniady oraz autorskie kompozycje mrożone.", "tag": "Sezonowe" },
+          { "name": "Woda", "price": "6 zł", "note": "", "tag": "" }
+        ]
+      },
+      {
+        "id": "slodko",
+        "name": "Na słodko",
+        "items": [
+          { "name": "Sernik", "price": "16 zł", "note": "", "tag": "Bestseller" },
+          { "name": "Brownie", "price": "14 zł", "note": "", "tag": "" },
+          { "name": "Tarta owocowa / mini tartaletki", "price": "16 zł", "note": "Świeże owoce, kremy mascarpone i chrupiący spód.", "tag": "Hit" },
+          { "name": "Ciastko dnia", "price": "12 zł", "note": "Codziennie inny wypiek — zapytaj przy barze.", "tag": "" },
+          { "name": "Croissant", "price": "10 zł", "note": "", "tag": "" }
+        ]
+      },
+      {
+        "id": "slono",
+        "name": "Na słono",
+        "items": [
+          { "name": "Mini burger", "price": "18 zł", "note": "", "tag": "Na ciepło" },
+          { "name": "Kanapka dnia", "price": "16 zł", "note": "", "tag": "" },
+          { "name": "Przekąska dnia", "price": "14 zł", "note": "", "tag": "" }
+        ]
+      }
+    ]
+  },
+  "kwiaciarnia": {
+    "title": "Kwiaciarnia",
+    "lead": "Sezonowe bukiety, autorskie kompozycje i florystyka na zamówienie. Ceny orientacyjne — finalna wycena zależy od doboru kwiatów i wielkości.",
+    "categories": [
+      {
+        "id": "bukiety",
+        "name": "Bukiety",
+        "items": [
+          { "name": "Bukiet sezonowy mały", "price": "od 80 zł", "note": "" },
+          { "name": "Bukiet sezonowy średni", "price": "od 120 zł", "note": "" },
+          { "name": "Bukiet premium", "price": "od 180 zł", "note": "" },
+          { "name": "Bukiet okolicznościowy", "price": "od 150 zł", "note": "" }
+        ]
+      },
+      {
+        "id": "kompozycje",
+        "name": "Kompozycje",
+        "items": [
+          { "name": "Kompozycja w pudełku (flowerbox)", "price": "od 120 zł", "note": "" },
+          { "name": "Kompozycja w doniczce / osłonce", "price": "od 90 zł", "note": "" },
+          { "name": "Dekoracja stołu", "price": "od 100 zł", "note": "" },
+          { "name": "Wieniec / obręcz z mchem", "price": "od 140 zł", "note": "" }
+        ]
+      },
+      {
+        "id": "rosliny",
+        "name": "Rośliny",
+        "items": [
+          { "name": "Roślina doniczkowa mała", "price": "od 35 zł", "note": "" },
+          { "name": "Roślina doniczkowa średnia", "price": "od 55 zł", "note": "" },
+          { "name": "Sukulenty / zestaw w ceramice", "price": "od 40 zł", "note": "" }
+        ]
+      },
+      {
+        "id": "zamowienie",
+        "name": "Na zamówienie",
+        "items": [
+          { "name": "Florystyka ślubna", "price": "wycena", "note": "Bukiet panny młodej, butonierki, dekoracje sali i stołów." },
+          { "name": "Jubileusze i eventy", "price": "wycena", "note": "" },
+          { "name": "Wieńce i kompozycje okolicznościowe", "price": "wycena", "note": "" },
+          { "name": "Dostawa lokalna (Mysłowice i okolice)", "price": "do ustalenia", "note": "" }
+        ]
+      }
+    ]
+  },
+  "galeria": {
+    "title": "Galeria",
+    "lead": "Prawdziwe ujęcia z Kawonii — nasze kwiatowe kompozycje, wypieki i codzienna atmosfera przy ul. Mikołowskiej 5B.",
+    "items": [
+      { "id": "gal-1", "src": "images/aktualnosci/kwiaty-kawa-zielone.jpg", "alt": "Bukiet kwiatów i latte art w Kawonii", "caption": "Bukiet i kawa w duecie", "category": "kawa" },
+      { "id": "gal-2", "src": "images/galeria/kubki-kawonia.jpg", "alt": "Kubki na wynos ze stemplem kwiatu i ziarna Kawonii", "caption": "Kawa na wynos ze stemplem Kawonii", "category": "kawa" },
+      { "id": "gal-3", "src": "images/galeria/mini-tartaletki.jpg", "alt": "Mini tartaletki z borówkami, truskawkami i kremem", "caption": "Domowe mini tartaletki", "category": "kawa" },
+      { "id": "gal-4", "src": "images/galeria/tarta-maliny-kokos.jpg", "alt": "Świeża tarta z truskawkami, borówkami, granatem i kokosem", "caption": "Tarta z owocami i kokosem", "category": "kawa" },
+      { "id": "gal-5", "src": "images/galeria/kawa-taras.jpg", "alt": "Filiżanka kawy na stoliku Kawonii", "caption": "Popołudniowa kawa na stoliku", "category": "klimat" },
+      { "id": "gal-6", "src": "images/galeria/kompozycja-bursztynowe-roze.jpg", "alt": "Kompozycja z bursztynowych róż i eukaliptusa", "caption": "Bursztynowe róże i eukaliptus", "category": "kwiaty" },
+      { "id": "gal-7", "src": "images/galeria/kompozycja-dalie.jpg", "alt": "Jesienna kompozycja z daliami i liśćmi", "caption": "Kompozycja z daliami", "category": "kwiaty" },
+      { "id": "gal-8", "src": "images/galeria/kompozycja-kale-biale.jpg", "alt": "Kompozycja z fioletowymi kalami i kremowymi różami", "caption": "Kale i kremowe róże", "category": "kwiaty" },
+      { "id": "gal-9", "src": "images/galeria/wieniec-kremowe-roze.jpg", "alt": "Wieniec z mchu i jasnych róż", "caption": "Wieniec na mchu z różami", "category": "kwiaty" },
+      { "id": "gal-10", "src": "images/galeria/wieniec-protea-mech.jpg", "alt": "Wieniec z proteą i kwiatami na mchu", "caption": "Protea i jesienne kwiaty", "category": "kwiaty" },
+      { "id": "gal-11", "src": "images/galeria/wieniec-czerwone-roze.jpg", "alt": "Wieniec z czerwonymi różami na mchu", "caption": "Klasyczna czerwień na mchu", "category": "kwiaty" },
+      { "id": "gal-12", "src": "images/galeria/sukulenty-doniczka.jpg", "alt": "Sukulenty w ceramicznej osłonce", "caption": "Sukulenty w ceramice", "category": "kwiaty" }
+    ]
+  },
+  "kontakt": {
+    "title": "Kontakt",
+    "lead": "Jesteśmy w Mysłowicach przy ul. Mikołowskiej 5B. Napisz, zadzwoń albo wpadnij na kawę i kwiaty.",
+    "mapEmbedUrl": "https://www.google.com/maps?q=50.2389866,19.135652&z=16&hl=pl&output=embed",
+    "mapLinkUrl": "https://maps.app.goo.gl/PBzqUyL8qHMUFZNq5"
+  },
+  "rezerwacja": {
+    "title": "Rezerwacja",
+    "lead": "Zarezerwuj stolik w kawiarni albo zamów bukiet i florystykę na okazję. Oddzwonimy, żeby potwierdzić szczegóły.",
+    "asideNote": "Wolisz kontakt telefoniczny? Zadzwoń do nas bezpośrednio."
+  }
+}

@@ -14,205 +14,236 @@
   <meta property="og:title" content="Kawiarnia — Kawonia Mysłowice">
   <meta property="og:description" content="Espresso, cappuccino i domowe słodkości w Kawonii.">
   <meta property="og:url" content="https://www.example.com/kawiarnia/">
-  <meta property="og:image" content="https://www.example.com/images/aktualnosci/kawa-na-tarasie.jpg">
+  <meta property="og:image" content="https://www.example.com/images/galeria/kubki-kawonia.jpg">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../css/styles.css">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "CafeOrCoffeeShop",
-    "name": "Kawonia",
-    "telephone": "+48530521801",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Mikołowska 5B",
-      "addressLocality": "Mysłowice",
-      "addressCountry": "PL"
-    },
-    "url": "https://www.example.com/kawiarnia/",
-    "openingHoursSpecification": [
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-        "opens": "09:00",
-        "closes": "18:00"
-      },
-      {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": "Saturday",
-        "opens": "10:00",
-        "closes": "16:00"
-      }
-    ]
-  }
-  </script>
 </head>
-<body class="theme-beige">
+<body class="theme-beige" data-page="kawiarnia">
   <a class="skip-link" href="#main">Przejdź do treści</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <div class="page-bg" aria-hidden="true">
+    <img src="../images/bg-cafe.jpg" data-cms-bg="kawiarnia" alt="" width="1600" height="900">
+  </div>
 
   <header class="site-header">
     <div class="header-inner">
-      <a class="logo" href="../">
-        <img src="../images/logo.svg" alt="" width="64" height="64">
-        <span>kawonia</span>
-      </a>
-      <nav class="site-nav" aria-label="Główne">
+      <div class="brand-cluster">
+        <a class="logo" href="../" aria-label="Kawonia — strona główna">
+          <img class="logo-wordmark" src="../images/wordmark-green.svg" alt="kawonia" width="220" height="40">
+        </a>
+        <div class="status-pill" data-live-status data-open="true" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-live-status-text>Sprawdzanie godzin…</span>
+        </div>
+      </div>
+      <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Główne">
         <ul>
+          <li><a href="../">Start</a></li>
           <li><a href="../aktualnosci/">Aktualności</a></li>
           <li><a href="../o-nas/">O nas</a></li>
           <li><a href="../kwiaciarnia/">Kwiaciarnia</a></li>
           <li><a href="../kawiarnia/" aria-current="page">Kawiarnia</a></li>
           <li><a href="../galeria/">Galeria</a></li>
           <li><a href="../kontakt/">Kontakt</a></li>
-          <li><a href="../rezerwacja/">Rezerwacja</a></li>
+          <li><a class="nav-cta" href="../rezerwacja/">Rezerwacja</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main id="main" class="site-main">
-    <header class="page-intro">
-      <h1>Kawiarnia</h1>
-      <p class="lead">Spokojne miejsce na kawę i rozmowę — obok świeżych kwiatów. Zarezerwuj stolik albo wpadnij bez zapowiedzi.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="../rezerwacja/">Zarezerwuj stolik</a>
-        <a class="btn btn-ghost" href="tel:+48530521801">Zadzwoń: 530&nbsp;521&nbsp;801</a>
+    <header class="page-intro glass-panel">
+      <p class="eyebrow">
+        <img class="eyebrow-icon" src="../images/icon-kawa.svg" alt="" aria-hidden="true">
+        <span>Strefa kawiarniana</span>
+      </p>
+      <h1 data-cms="kawiarnia.title">Kawiarnia</h1>
+      <p class="lead" data-cms="kawiarnia.lead">Spokojne miejsce na kawę i rozmowę — w otoczeniu świeżych kwiatów. Zarezerwuj stolik lub wpadnij bez zapowiedzi.</p>
+      <div class="hero-actions" style="margin-bottom:0">
+        <a class="btn btn-primary" href="../rezerwacja/?type=stolik">Zarezerwuj stolik</a>
+        <a class="btn btn-ghost" href="tel:+48530521801">Zadzwoń: 530 521 801</a>
       </div>
     </header>
 
-    <!-- TODO: potwierdź ceny i pozycje z klientką -->
-    <section class="section menu-board" aria-labelledby="menu-heading">
-      <h2 id="menu-heading" class="visually-hidden">Menu</h2>
-      <div class="menu-grid">
-        <div>
-          <h2>Kawa</h2>
-          <ul class="price-list">
-            <li>
-              <span class="item-name">Espresso</span>
-              <span class="item-dots" aria-hidden="true"></span>
-              <span class="item-price">9&nbsp;zł</span>
-            </li>
-            <li>
-              <span class="item-name">Americano</span>
-              <span class="item-dots" aria-hidden="true"></span>
-              <span class="item-price">11&nbsp;zł</span>
-            </li>
-            <li>
-              <span class="item-name">Cappuccino</span>
-              <span class="item-dots" aria-hidden="true"></span>
-              <span class="item-price">14&nbsp;zł</span>
-            </li>
-            <li>
-              <span class="item-name">Latte</span>
-              <span class="item-dots" aria-hidden="true"></span>
-              <span class="item-price">15&nbsp;zł</span>
-            </li>
-            <li>
-              <span class="item-name">Flat white</span>
-              <span class="item-dots" aria-hidden="true"></span>
-              <span class="item-price">15&nbsp;zł</span>
-            </li>
-            <li>
-              <span class="item-name">Cortado</span>
-              <span class="item-dots" aria-hidden="true"></span>
-              <span class="item-price">13&nbsp;zł</span>
-            </li>
-          </ul>
+    <div class="filter-pills" data-menu-filter-bar="#cafe-menu" role="group" aria-label="Filtruj menu kawiarni">
+      <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">Wszystko</button>
+      <button type="button" class="filter-pill" data-filter="kawa" aria-pressed="false">Kawa</button>
+      <button type="button" class="filter-pill" data-filter="napoje" aria-pressed="false">Napoje</button>
+      <button type="button" class="filter-pill" data-filter="slodko" aria-pressed="false">Na słodko</button>
+      <button type="button" class="filter-pill" data-filter="slono" aria-pressed="false">Na słono</button>
+    </div>
 
-          <h2>Napoje</h2>
-          <ul class="price-list">
-            <li>
-              <span class="item-name">Herbata</span>
-              <span class="item-dots" aria-hidden="true"></span>
-              <span class="item-price">10&nbsp;zł</span>
-            </li>
-            <li>
-              <span class="item-name">Kakao</span>
-              <span class="item-dots" aria-hidden="true"></span>
-              <span class="item-price">12&nbsp;zł</span>
-            </li>
-            <li>
-              <span class="item-name">Lemoniada / napój dnia</span>
-              <span class="item-dots" aria-hidden="true"></span>
-              <span class="item-price">12&nbsp;zł</span>
-            </li>
-            <li>
-              <span class="item-name">Woda</span>
-              <span class="item-dots" aria-hidden="true"></span>
-              <span class="item-price">6&nbsp;zł</span>
-            </li>
-          </ul>
+    <section id="cafe-menu" class="section menu-board glass-panel" aria-labelledby="menu-heading">
+      <h2 id="menu-heading" class="visually-hidden">Menu kawiarni</h2>
+      <div class="menu-grid" data-cms-menu="kawiarnia">
+        <div>
+          <div class="menu-category" data-category="kawa">
+            <h2>Kawa</h2>
+            <ul class="price-list">
+              <li>
+                <span class="item-name">Espresso</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">9 zł</span>
+                <span class="item-note">Klasyczny podwójny lub pojedynczy shot z naszej mieszanki.</span>
+              </li>
+              <li>
+                <span class="item-name">Americano</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">11 zł</span>
+              </li>
+              <li>
+                <span class="item-name">Cappuccino</span>
+                <span class="item-tag">Bestseller</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">14 zł</span>
+                <span class="item-note">Aksamitna mleczna pianka — dostępne także mleko roślinne.</span>
+              </li>
+              <li>
+                <span class="item-name">Latte</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">15 zł</span>
+              </li>
+              <li>
+                <span class="item-name">Flat white</span>
+                <span class="item-tag">Polecamy</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">15 zł</span>
+                <span class="item-note">Podwójne espresso i mikropianka.</span>
+              </li>
+              <li>
+                <span class="item-name">Cortado</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">13 zł</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="menu-category" data-category="napoje">
+            <h2>Napoje</h2>
+            <ul class="price-list">
+              <li>
+                <span class="item-name">Herbata liściasta</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">10 zł</span>
+              </li>
+              <li>
+                <span class="item-name">Kakao</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">12 zł</span>
+              </li>
+              <li>
+                <span class="item-name">On Lemon / Icebata / napój dnia</span>
+                <span class="item-tag">Sezonowe</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">12 zł</span>
+              </li>
+              <li>
+                <span class="item-name">Woda</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">6 zł</span>
+              </li>
+            </ul>
+          </div>
         </div>
 
         <div>
-          <h2>Na słodko</h2>
-          <ul class="price-list">
-            <li>
-              <span class="item-name">Sernik</span>
-              <span class="item-dots" aria-hidden="true"></span>
-              <span class="item-price">16&nbsp;zł</span>
-            </li>
-            <li>
-              <span class="item-name">Brownie</span>
-              <span class="item-dots" aria-hidden="true"></span>
-              <span class="item-price">14&nbsp;zł</span>
-            </li>
-            <li>
-              <span class="item-name">Tarta owocowa</span>
-              <span class="item-dots" aria-hidden="true"></span>
-              <span class="item-price">16&nbsp;zł</span>
-            </li>
-            <li>
-              <span class="item-name">Ciastko dnia</span>
-              <span class="item-dots" aria-hidden="true"></span>
-              <span class="item-price">12&nbsp;zł</span>
-            </li>
-            <li>
-              <span class="item-name">Croissant</span>
-              <span class="item-dots" aria-hidden="true"></span>
-              <span class="item-price">10&nbsp;zł</span>
-            </li>
-          </ul>
+          <div class="menu-category" data-category="slodko">
+            <h2>Na słodko</h2>
+            <ul class="price-list">
+              <li>
+                <span class="item-name">Sernik</span>
+                <span class="item-tag">Bestseller</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">16 zł</span>
+              </li>
+              <li>
+                <span class="item-name">Brownie</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">14 zł</span>
+              </li>
+              <li>
+                <span class="item-name">Tarta owocowa / mini tartaletki</span>
+                <span class="item-tag">Hit</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">16 zł</span>
+                <span class="item-note">Świeże owoce, kremy mascarpone i chrupiący spód.</span>
+              </li>
+              <li>
+                <span class="item-name">Ciastko dnia</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">12 zł</span>
+              </li>
+              <li>
+                <span class="item-name">Croissant</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">10 zł</span>
+              </li>
+            </ul>
+          </div>
 
-          <h2>Na słono</h2>
-          <ul class="price-list">
-            <li>
-              <span class="item-name">Mini burger</span>
-              <span class="item-dots" aria-hidden="true"></span>
-              <span class="item-price">18&nbsp;zł</span>
-            </li>
-            <li>
-              <span class="item-name">Kanapka dnia</span>
-              <span class="item-dots" aria-hidden="true"></span>
-              <span class="item-price">16&nbsp;zł</span>
-            </li>
-            <li>
-              <span class="item-name">Przekąska dnia</span>
-              <span class="item-dots" aria-hidden="true"></span>
-              <span class="item-price">14&nbsp;zł</span>
-            </li>
-          </ul>
+          <div class="menu-category" data-category="slono">
+            <h2>Na słono</h2>
+            <ul class="price-list">
+              <li>
+                <span class="item-name">Mini burger</span>
+                <span class="item-tag">Na ciepło</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">18 zł</span>
+              </li>
+              <li>
+                <span class="item-name">Kanapka dnia</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">16 zł</span>
+              </li>
+              <li>
+                <span class="item-name">Przekąska dnia</span>
+                <span class="item-dots" aria-hidden="true"></span>
+                <span class="item-price">14 zł</span>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="loyalty-heading">
-      <!-- TODO: confirm loyalty card rules with the client -->
-      <div class="loyalty-card">
-        <h2 id="loyalty-heading">Karta stałego klienta</h2>
-        <p>Za każdą kawę zbierasz pieczątkę. Piąta kawa — 50% taniej, dziesiąta — gratis.</p>
-        <ul class="stamps" aria-label="Dziesięć miejsc na pieczątki">
-          <li>1</li>
-          <li>2</li>
-          <li>3</li>
-          <li>4</li>
-          <li class="stamp-reward">−50%</li>
-          <li>6</li>
-          <li>7</li>
-          <li>8</li>
-          <li>9</li>
-          <li class="stamp-reward">gratis</li>
-        </ul>
+    <section class="section reveal" aria-labelledby="loyalty-heading">
+      <div class="bento-grid">
+        <article class="loyalty-card glass-panel bento-span-6" data-loyalty-widget>
+          <div class="loyalty-header">
+            <h2 id="loyalty-heading" style="margin:0" data-cms="kawiarnia.loyaltyTitle">Karta stałego klienta</h2>
+            <span class="loyalty-counter" data-loyalty-count>3 / 10</span>
+          </div>
+          <p style="margin:0 0 0.5rem" data-cms="kawiarnia.loyaltyDesc">Za zakup kawy otrzymujesz 1 pieczątkę. Piąta kawa — 50% taniej, dziesiąta — gratis! Kliknij pieczątki, żeby przetestować.</p>
+          <ul class="stamps" aria-label="Dziesięć miejsc na pieczątki">
+            <li><button type="button" class="stamp-btn" aria-pressed="false">1</button></li>
+            <li><button type="button" class="stamp-btn" aria-pressed="false">2</button></li>
+            <li><button type="button" class="stamp-btn" aria-pressed="false">3</button></li>
+            <li><button type="button" class="stamp-btn" aria-pressed="false">4</button></li>
+            <li><button type="button" class="stamp-btn stamp-reward" aria-pressed="false">−50%</button></li>
+            <li><button type="button" class="stamp-btn" aria-pressed="false">6</button></li>
+            <li><button type="button" class="stamp-btn" aria-pressed="false">7</button></li>
+            <li><button type="button" class="stamp-btn" aria-pressed="false">8</button></li>
+            <li><button type="button" class="stamp-btn" aria-pressed="false">9</button></li>
+            <li><button type="button" class="stamp-btn stamp-reward" aria-pressed="false">gratis</button></li>
+          </ul>
+          <div class="loyalty-footer">
+            <span data-loyalty-msg>Do zniżki −50% brakuje 2 pieczątek.</span>
+            <button type="button" class="link-btn" data-loyalty-reset>Wyzeruj</button>
+          </div>
+        </article>
+
+        <div class="bento-span-6 photo-grid" style="grid-template-columns:repeat(2, 1fr)" data-gallery-grid>
+          <figure class="gallery-card" data-category="kawa" tabindex="0">
+            <img src="../images/galeria/mini-tartaletki.jpg" alt="Mini tartaletki owocowe w Kawonii" width="600" height="750" loading="lazy">
+            <figcaption><span>Mini tartaletki</span></figcaption>
+          </figure>
+          <figure class="gallery-card" data-category="kawa" tabindex="0">
+            <img src="../images/galeria/kubki-kawonia.jpg" alt="Kubki z logo Kawonii" width="600" height="750" loading="lazy">
+            <figcaption><span>Kawa na wynos</span></figcaption>
+          </figure>
+        </div>
       </div>
     </section>
   </main>
@@ -220,16 +251,19 @@
   <footer class="site-footer">
     <div class="footer-inner">
       <div>
-        <p class="footer-brand">kawonia</p>
+        <img class="footer-wordmark" src="../images/wordmark-green.svg" alt="kawonia" width="180" height="33">
         <p class="footer-meta">
-          Mikołowska 5B, Mysłowice<br>
-          Kawiarnia: <a href="tel:+48530521801">530&nbsp;521&nbsp;801</a><br>
-          Kwiaty: <a href="tel:+48512641607">512&nbsp;641&nbsp;607</a>
+          <span data-cms="global.address">Mikołowska 5B, Mysłowice</span><br>
+          Kawiarnia: <a href="tel:+48530521801" data-cms="global.phoneCafe">530 521 801</a> ·
+          Kwiaty: <a href="tel:+48512641607" data-cms="global.phoneFlowers">512 641 607</a><br>
+          E-mail: <a href="mailto:kawonia.myslowice@gmail.com" data-cms="global.email">kawonia.myslowice@gmail.com</a>
         </p>
       </div>
       <nav class="footer-nav" aria-label="Stopka">
         <ul>
+          <li><a href="../">Start</a></li>
           <li><a href="../aktualnosci/">Aktualności</a></li>
+          <li><a href="../o-nas/">O nas</a></li>
           <li><a href="../kawiarnia/">Kawiarnia</a></li>
           <li><a href="../kwiaciarnia/">Kwiaciarnia</a></li>
           <li><a href="../galeria/">Galeria</a></li>
@@ -237,10 +271,11 @@
           <li><a href="../rezerwacja/">Rezerwacja</a></li>
         </ul>
       </nav>
-      <p class="footer-copy">© Kawonia Mysłowice</p>
+      <p class="footer-copy">© Kawonia Mysłowice · Kawiarnia Florystyczna</p>
     </div>
   </footer>
 
+  <script type="module" src="../js/firebase-cms.js"></script>
   <script src="../js/main.js" defer></script>
 </body>
 </html>
