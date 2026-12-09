@@ -244,10 +244,15 @@
       if (el.dataset.counted) return;
       el.dataset.counted = "1";
       var target = Number(el.dataset.countTo || 0);
+      var decimals = Number(el.dataset.countDecimals || 0);
       var prefix = el.dataset.countPrefix || "";
       var suffix = el.dataset.countSuffix || "";
+      function fmt(n) {
+        if (decimals > 0) return n.toFixed(decimals).replace(".", ",");
+        return String(Math.round(n));
+      }
       if (reduceMotion) {
-        el.textContent = prefix + target + suffix;
+        el.textContent = prefix + fmt(target) + suffix;
         return;
       }
       var start = performance.now();
@@ -255,7 +260,7 @@
       function step(now) {
         var t = Math.min(1, (now - start) / dur);
         var ease = 1 - Math.pow(1 - t, 3);
-        el.textContent = prefix + Math.round(target * ease) + suffix;
+        el.textContent = prefix + fmt(target * ease) + suffix;
         if (t < 1) window.requestAnimationFrame(step);
       }
       window.requestAnimationFrame(step);
@@ -295,7 +300,7 @@
 
   function initCardReveals(scope) {
     var cards = Array.from((scope || document).querySelectorAll(
-      ".gallery-card:not(.reveal-card), .world-tile:not(.reveal-card), .widget-card:not(.reveal-card), .loyalty-card:not(.reveal-card), .contact-card:not(.reveal-card), .configurator-card:not(.reveal-card), .form-shell:not(.reveal-card), .craft-step:not(.reveal-card), .signature-card:not(.reveal-card)"
+      ".gallery-card:not(.reveal-card), .world-tile:not(.reveal-card), .widget-card:not(.reveal-card), .loyalty-card:not(.reveal-card), .contact-card:not(.reveal-card), .configurator-card:not(.reveal-card), .form-shell:not(.reveal-card), .craft-step:not(.reveal-card), .signature-card:not(.reveal-card), .reviews-overview:not(.reveal-card), .review-card:not(.reveal-card)"
     ));
     if (!cards.length) return;
     if (!hasIO || reduceMotion) return;
@@ -695,7 +700,7 @@
      12. Smooth 3D tilt (desktop fine pointer only)
      ------------------------------------------------------------------ */
   if (finePointer) {
-    document.querySelectorAll(".world-tile, .widget-card, .gallery-card, .loyalty-card, .config-summary, .contact-card, .signature-card, .craft-step").forEach(function (el) {
+    document.querySelectorAll(".world-tile, .widget-card, .gallery-card, .loyalty-card, .config-summary, .contact-card, .signature-card, .craft-step, .review-card").forEach(function (el) {
       el.classList.add("tilt");
       var rect = null;
       el.addEventListener("pointerenter", function () {

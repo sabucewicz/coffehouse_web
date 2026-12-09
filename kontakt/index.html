@@ -46,6 +46,7 @@
           <li><a href="../kwiaciarnia/">Kwiaciarnia</a></li>
           <li><a href="../kawiarnia/">Kawiarnia</a></li>
           <li><a href="../galeria/">Galeria</a></li>
+          <li><a href="../opinie/">Opinie</a></li>
           <li><a href="../kontakt/" aria-current="page">Kontakt</a></li>
           <li><a class="nav-cta" href="../rezerwacja/">Rezerwacja</a></li>
         </ul>
@@ -151,11 +152,19 @@
       <div class="map-embed" data-map-embed tabindex="0">
         <iframe
           title="Mapa — Kawonia, Mikołowska 5B, Mysłowice"
-          src="https://www.google.com/maps?q=50.2389866,19.135652&amp;z=16&amp;hl=pl&amp;output=embed"
+          src="about:blank"
+          data-consent-src="https://www.google.com/maps?q=50.2389866,19.135652&amp;z=16&amp;hl=pl&amp;output=embed"
           loading="lazy"
           referrerpolicy="no-referrer-when-downgrade"
           allowfullscreen>
         </iframe>
+        <div class="map-consent-gate" data-map-consent-gate hidden>
+          <p style="margin:0 0 0.75rem;font-weight:700">Mapa Google Maps wymaga zgody na treści zewnętrzne (cookies Google).</p>
+          <div style="display:flex;flex-wrap:wrap;gap:0.55rem;justify-content:center">
+            <button type="button" class="btn btn-primary btn-sm" data-enable-map-consent>Załaduj mapę Google</button>
+            <a class="btn btn-ghost btn-sm" href="https://maps.app.goo.gl/PBzqUyL8qHMUFZNq5" rel="noopener noreferrer" target="_blank">Otwórz w Google Maps ↗</a>
+          </div>
+        </div>
         <p class="map-embed-hint">Kliknij mapę, aby nią sterować</p>
       </div>
     </section>
@@ -180,11 +189,12 @@
           <li><a href="../kawiarnia/">Kawiarnia</a></li>
           <li><a href="../kwiaciarnia/">Kwiaciarnia</a></li>
           <li><a href="../galeria/">Galeria</a></li>
+          <li><a href="../opinie/">Opinie</a></li>
           <li><a href="../kontakt/">Kontakt</a></li>
           <li><a href="../rezerwacja/">Rezerwacja</a></li>
         </ul>
       </nav>
-      <p class="footer-copy">© Kawonia Mysłowice · Kawiarnia Florystyczna</p>
+      <p class="footer-copy">© Kawonia Mysłowice · Kawiarnia Florystyczna · <button type="button" class="link-btn" data-open-cookie-settings>Ustawienia cookies</button></p>
     </div>
   </footer>
 

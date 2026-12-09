@@ -313,11 +313,18 @@ async function submitReservation(payload) {
   }
 }
 
+async function submitReview(payload) {
+  // Placeholder ready for future Firestore `reviews` collection once security rules and DB are enabled
+  void payload;
+  return { ok: false, reason: "local-preview" };
+}
+
 window.KawoniaCMS = {
   config: FIREBASE_CONFIG,
   state: cmsState,
   resolveAssetUrl: resolveAssetUrl,
   submitReservation: submitReservation,
+  submitReview: submitReview,
 };
 
 startLiveSync();
