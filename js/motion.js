@@ -1,9 +1,10 @@
 /**
- * Kawonia — Living Motion Layer
- * Ambient falling petals & coffee beans, cursor petal trail, click bursts,
- * split-text headline reveals, scroll parallax, 3D tilt cards, magnetic buttons,
- * scroll-velocity marquee, card wipe reveals and branded page transitions.
- * Pure vanilla JS, zero dependencies. Respects prefers-reduced-motion.
+ * Kawonia — Living Motion & Sensory Layer
+ * Ambient falling petals & coffee beans with organic breeze, cursor petal trail,
+ * click bursts, split-text reveals, count-up numbers, animated SVG paths,
+ * interactive atmosphere switcher, menu photo previews, parallax, 3D tilt,
+ * scroll-velocity marquee, and branded page veil transitions.
+ * Respects prefers-reduced-motion. Zero cursor circle.
  */
 (function () {
   "use strict";
@@ -38,15 +39,15 @@
     SHAPES.petal.path = new Path2D(FLOWER_D);
     SHAPES.bean.path = new Path2D(BEAN_D);
   } catch (err) {
-    /* Path2D unsupported — circles fallback */
+    /* Path2D unsupported */
   }
 
   var AMBIENT_PALETTE = isGreen
-    ? { petal: ["#f4ece2", "#e2c8a3", "#f0bdb3", "#c9a16f"], bean: ["#e2c8a3", "#c9a16f"] }
-    : { petal: ["#044838", "#0b6b52", "#c9a16f", "#d99d93"], bean: ["#5a3a26", "#3d2a1d"] };
+    ? { petal: ["#f4ece2", "#e2c8a3", "#f0b7ad", "#c9a16f"], bean: ["#e2c8a3", "#c9a16f"] }
+    : { petal: ["#044838", "#0b6b52", "#c9a16f", "#d79489"], bean: ["#5c3a24", "#3d2719"] };
   var FX_PALETTE = isGreen
-    ? { petal: ["#f4ece2", "#e2c8a3", "#f0b8ae", "#c9a16f"], bean: ["#e2c8a3"] }
-    : { petal: ["#044838", "#0b7a5c", "#c9a16f", "#df9f96"], bean: ["#4a2f1f", "#6b4630"] };
+    ? { petal: ["#f4ece2", "#e2c8a3", "#f2b7ad", "#c9a16f"], bean: ["#e2c8a3"] }
+    : { petal: ["#044838", "#0b7a5c", "#c9a16f", "#df9a8f"], bean: ["#4a2f1f", "#6b4630"] };
 
   function drawShape(ctx, p, alpha) {
     var sh = SHAPES[p.kind];
@@ -55,7 +56,7 @@
     ctx.fillStyle = p.color;
     ctx.translate(p.x, p.y);
     ctx.rotate(p.rot);
-    var flip = 0.28 + 0.72 * Math.abs(Math.cos(p.flip));
+    var flip = 0.25 + 0.75 * Math.abs(Math.cos(p.flip));
     var s = p.size / sh.unit;
     ctx.scale(s * flip, s);
     if (sh.path) {
@@ -70,7 +71,7 @@
   }
 
   /* ------------------------------------------------------------------
-     1. Branded page transitions (veil in CSS, leaving handled here)
+     1. Branded page transitions
      ------------------------------------------------------------------ */
   (function initPageTransitions() {
     window.addEventListener("pageshow", function (e) {
@@ -92,12 +93,51 @@
       if (url.pathname === window.location.pathname && url.search === window.location.search) return;
       e.preventDefault();
       body.classList.add("is-leaving");
-      window.setTimeout(function () { window.location.href = url.href; }, 430);
+      window.setTimeout(function () { window.location.href = url.href; }, 410);
     });
   })();
 
   /* ------------------------------------------------------------------
-     2. Split-text headline reveals (word by word)
+     2. Interactive Atmosphere Switcher (Morning Coffee vs Flower Studio)
+     ------------------------------------------------------------------ */
+  (function initAtmosphereSwitcher() {
+    var switcher = document.querySelector("[data-mood-switcher]");
+    var bgImg = document.querySelector(".page-bg img");
+    if (!switcher || !bgImg) return;
+
+    var script = document.querySelector('script[src*="js/motion.js"]');
+    var base = script ? script.getAttribute("src").replace(/js\/motion\.js$/, "") : "";
+
+    switcher.querySelectorAll("[data-mood-bg]").forEach(function (btn) {
+      btn.addEventListener("click", function (e) {
+        var nextBg = btn.dataset.moodBg;
+        var nextNote = btn.dataset.moodNote || "";
+        if (!nextBg) return;
+
+        switcher.querySelectorAll("[data-mood-bg]").forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", active ? "true" : "false");
+        });
+
+        bgImg.style.opacity = "0.25";
+        window.setTimeout(function () {
+          bgImg.src = base + nextBg.replace(/^\/+/, "");
+          bgImg.style.opacity = "1";
+        }, 220);
+
+        var noteEl = document.querySelector("[data-mood-caption]");
+        if (noteEl && nextNote) noteEl.textContent = nextNote;
+
+        if (window.KawoniaMotion && e.clientX) {
+          window.KawoniaMotion.burst(e.clientX, e.clientY, 16, true);
+        }
+      });
+    });
+  })();
+
+  /* ------------------------------------------------------------------
+     3. Split-text headline reveals
      ------------------------------------------------------------------ */
   function splitHeading(el, baseDelay) {
     if (el.dataset.splitDone || el.children.length) return;
@@ -113,7 +153,7 @@
       var inner = document.createElement("span");
       inner.className = "split-inner";
       inner.textContent = word;
-      inner.style.transitionDelay = (baseDelay + i * 0.065).toFixed(3) + "s";
+      inner.style.transitionDelay = (baseDelay + i * 0.06).toFixed(3) + "s";
       outer.appendChild(inner);
       el.appendChild(outer);
       el.appendChild(document.createTextNode(" "));
@@ -123,13 +163,13 @@
 
   (function initSplitHeadings() {
     var heads = document.querySelectorAll(
-      ".hero-card h1, .page-intro h1, .news-spotlight h1, .section-header h2, .world-tile h2, .configurator-card h2"
+      ".hero-card h1, .page-intro h1, .news-spotlight h1, .section-header h2, .world-tile h2, .configurator-card h2, .story-section h2"
     );
     if (!heads.length) return;
     var vh = window.innerHeight;
     heads.forEach(function (el) {
       var top = el.getBoundingClientRect().top;
-      splitHeading(el, top < vh ? 0.55 : 0.05);
+      splitHeading(el, top < vh ? 0.5 : 0.05);
     });
     if (!hasIO || reduceMotion) {
       heads.forEach(function (el) { el.classList.add("split-in"); });
@@ -155,21 +195,68 @@
   })();
 
   /* ------------------------------------------------------------------
-     3. Card wipe reveals with stagger
+     4. Animated Number Count-Ups & Drawing Botanical SVG Paths
+     ------------------------------------------------------------------ */
+  (function initCountUpsAndSvgDraw() {
+    var counters = document.querySelectorAll("[data-count-to]");
+    var drawSvgs = document.querySelectorAll("[data-draw-svg]");
+
+    function animateCount(el) {
+      if (el.dataset.counted) return;
+      el.dataset.counted = "1";
+      var target = Number(el.dataset.countTo || 0);
+      var prefix = el.dataset.countPrefix || "";
+      var suffix = el.dataset.countSuffix || "";
+      if (reduceMotion) {
+        el.textContent = prefix + target + suffix;
+        return;
+      }
+      var start = performance.now();
+      var dur = 1100;
+      function step(now) {
+        var t = Math.min(1, (now - start) / dur);
+        var ease = 1 - Math.pow(1 - t, 3);
+        el.textContent = prefix + Math.round(target * ease) + suffix;
+        if (t < 1) window.requestAnimationFrame(step);
+      }
+      window.requestAnimationFrame(step);
+    }
+
+    if (!hasIO) {
+      counters.forEach(animateCount);
+      drawSvgs.forEach(function (s) { s.classList.add("is-drawn"); });
+      return;
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        if (entry.target.hasAttribute("data-count-to")) animateCount(entry.target);
+        if (entry.target.hasAttribute("data-draw-svg")) entry.target.classList.add("is-drawn");
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.25 });
+
+    counters.forEach(function (el) { io.observe(el); });
+    drawSvgs.forEach(function (el) { io.observe(el); });
+  })();
+
+  /* ------------------------------------------------------------------
+     5. Card wipe reveals with scroll fallback
      ------------------------------------------------------------------ */
   function revealCardNode(card, delayIdx) {
     if (card.classList.contains("in-view")) return;
-    card.style.setProperty("--rd", ((delayIdx || 0) * 0.09).toFixed(2) + "s");
+    card.style.setProperty("--rd", ((delayIdx || 0) * 0.08).toFixed(2) + "s");
     card.classList.add("in-view");
     window.setTimeout(function () {
       card.classList.add("reveal-done");
       card.style.removeProperty("--rd");
-    }, 1500 + (delayIdx || 0) * 90);
+    }, 1500 + (delayIdx || 0) * 80);
   }
 
   function initCardReveals(scope) {
     var cards = (scope || document).querySelectorAll(
-      ".gallery-card:not(.reveal-card), .world-tile:not(.reveal-card), .widget-card:not(.reveal-card), .loyalty-card:not(.reveal-card), .contact-card:not(.reveal-card), .configurator-card:not(.reveal-card), .form-shell:not(.reveal-card)"
+      ".gallery-card:not(.reveal-card), .world-tile:not(.reveal-card), .widget-card:not(.reveal-card), .loyalty-card:not(.reveal-card), .contact-card:not(.reveal-card), .configurator-card:not(.reveal-card), .form-shell:not(.reveal-card), .craft-step:not(.reveal-card), .signature-card:not(.reveal-card)"
     );
     if (!cards.length) return;
     if (!hasIO || reduceMotion) return;
@@ -199,7 +286,7 @@
   initCardReveals();
 
   /* ------------------------------------------------------------------
-     4. Menu price list stagger
+     6. Menu price list stagger & live hover photo preview
      ------------------------------------------------------------------ */
   function indexMenuItems() {
     document.querySelectorAll(".menu-category").forEach(function (cat) {
@@ -226,6 +313,59 @@
     boards.forEach(function (b) { io.observe(b); });
   })();
 
+  (function initMenuHoverPreview() {
+    var card = document.querySelector("[data-menu-preview-card]");
+    if (!card) return;
+    var imgEl = card.querySelector("img");
+    var titleEl = card.querySelector("[data-preview-title]");
+    var noteEl = card.querySelector("[data-preview-note]");
+    var script = document.querySelector('script[src*="js/motion.js"]');
+    var base = script ? script.getAttribute("src").replace(/js\/motion\.js$/, "") : "";
+
+    document.addEventListener("pointerenter", function (e) {
+      var item = e.target && e.target.closest ? e.target.closest("[data-preview-img]") : null;
+      if (!item) return;
+      var src = item.dataset.previewImg;
+      if (imgEl && src) imgEl.src = base + src.replace(/^\/+/, "");
+      if (titleEl) titleEl.textContent = item.dataset.previewTitle || "";
+      if (noteEl) noteEl.textContent = item.dataset.previewNote || "";
+      card.classList.add("is-updated");
+      window.setTimeout(function () { card.classList.remove("is-updated"); }, 400);
+    }, true);
+  })();
+
+  /* ------------------------------------------------------------------
+     7. Live Photo Preview in Bouquet Configurator (Kwiaciarnia)
+     ------------------------------------------------------------------ */
+  (function initConfiguratorPreview() {
+    var previewImg = document.querySelector("[data-config-preview-img]");
+    var widget = document.querySelector("[data-bouquet-configurator]");
+    if (!previewImg || !widget) return;
+
+    var script = document.querySelector('script[src*="js/motion.js"]');
+    var base = script ? script.getAttribute("src").replace(/js\/motion\.js$/, "") : "";
+
+    var map = {
+      "Bukiet sezonowy": "images/aktualnosci/kwiaty-kawa-zielone.jpg",
+      "Kompozycja w pudełku": "images/galeria/kompozycja-bursztynowe-roze.jpg",
+      "Kompozycja w doniczce": "images/galeria/sukulenty-doniczka.jpg",
+      "Wieniec / obręcz z mchem": "images/galeria/wieniec-kremowe-roze.jpg",
+    };
+
+    widget.querySelectorAll('[data-config-group="kind"] .choice-chip').forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        var label = chip.dataset.label || "";
+        var src = map[label];
+        if (!src) return;
+        previewImg.style.opacity = "0.3";
+        window.setTimeout(function () {
+          previewImg.src = base + src;
+          previewImg.style.opacity = "1";
+        }, 160);
+      });
+    });
+  })();
+
   window.addEventListener("kawonia:cms-updated", function (e) {
     if (!e.detail) return;
     if (e.detail.key === "kawiarnia" || e.detail.key === "kwiaciarnia") indexMenuItems();
@@ -233,7 +373,7 @@
   });
 
   /* ------------------------------------------------------------------
-     5. Pop micro-animations on live counters
+     8. Pop micro-animations on live counters
      ------------------------------------------------------------------ */
   (function initPops() {
     if (!("MutationObserver" in window)) return;
@@ -250,7 +390,7 @@
   if (reduceMotion) return;
 
   /* ------------------------------------------------------------------
-     6. Canvases: ambient (behind content) + fx (above content)
+     9. Canvases: ambient petals & beans (behind glass) + fx bursts (above)
      ------------------------------------------------------------------ */
   var ambCanvas = document.createElement("canvas");
   ambCanvas.className = "ambient-canvas";
@@ -280,26 +420,26 @@
   var smoothVel = 0;
 
   function spawnAmbient(initial) {
-    var kind = Math.random() < 0.6 ? "petal" : "bean";
-    var z = rand(0.45, 1);
+    var kind = Math.random() < 0.62 ? "petal" : "bean";
+    var z = rand(0.45, 1.05);
     return {
       kind: kind,
       z: z,
       x: rand(-20, W + 20),
       y: initial ? rand(-H * 0.1, H) : rand(-80, -20),
-      size: (kind === "petal" ? rand(12, 26) : rand(9, 16)) * (0.55 + z * 0.6),
-      vx: rand(-0.12, 0.12),
-      vy: rand(0.22, 0.6),
-      sway: rand(0.35, 1.1),
-      swaySpeed: rand(0.006, 0.016),
+      size: (kind === "petal" ? rand(15, 32) : rand(11, 20)) * (0.6 + z * 0.55),
+      vx: rand(-0.14, 0.16),
+      vy: rand(0.28, 0.72),
+      sway: rand(0.45, 1.3),
+      swaySpeed: rand(0.008, 0.018),
       phase: rand(0, TAU),
       rot: rand(0, TAU),
-      vr: rand(-0.008, 0.008),
+      vr: rand(-0.009, 0.009),
       spin: 0,
       flip: rand(0, TAU),
-      vflip: rand(0.006, 0.022),
+      vflip: rand(0.008, 0.025),
       color: pick(AMBIENT_PALETTE[kind]),
-      alpha: rand(0.16, 0.34) * (0.55 + z * 0.45),
+      alpha: rand(0.28, 0.5) * (0.6 + z * 0.4),
     };
   }
 
@@ -313,14 +453,14 @@
     });
     actx.setTransform(DPR, 0, 0, DPR, 0, 0);
     fctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-    var target = clamp(Math.round((W * H) / 46000), 10, 30);
+    var target = clamp(Math.round((W * H) / 36000), 14, 38);
     while (ambient.length < target) ambient.push(spawnAmbient(true));
     if (ambient.length > target) ambient.length = target;
     parallaxDirty = true;
   }
 
   function spawnFx(x, y, opts) {
-    if (fx.length > 160) fx.shift();
+    if (fx.length > 180) fx.shift();
     var kind = opts.kind || (Math.random() < 0.72 ? "petal" : "bean");
     fx.push({
       kind: kind,
@@ -329,8 +469,8 @@
       vx: opts.vx,
       vy: opts.vy,
       g: opts.g,
-      size: opts.size || rand(7, 13),
-      alpha: opts.alpha || 0.7,
+      size: opts.size || rand(8, 15),
+      alpha: opts.alpha || 0.78,
       life: 1,
       decay: opts.decay || rand(0.012, 0.02),
       rot: rand(0, TAU),
@@ -344,21 +484,21 @@
   function burst(x, y, count, strong) {
     for (var i = 0; i < count; i++) {
       var ang = rand(0, TAU);
-      var sp = rand(1.8, 4.6) * (strong ? 1.45 : 1);
+      var sp = rand(1.9, 5.0) * (strong ? 1.45 : 1);
       spawnFx(x, y, {
         vx: Math.cos(ang) * sp,
-        vy: Math.sin(ang) * sp - 1.6,
+        vy: Math.sin(ang) * sp - 1.7,
         g: 0.11,
-        size: rand(8, strong ? 18 : 14),
-        alpha: 0.85,
-        decay: rand(0.012, 0.02),
+        size: rand(9, strong ? 20 : 15),
+        alpha: 0.88,
+        decay: rand(0.011, 0.019),
       });
     }
   }
   window.KawoniaMotion = { burst: burst };
 
-  /* Cursor petal trail inside hero zones */
-  var TRAIL_ZONES = ".hero-stage, .page-intro, .world-tile, .news-photo, .marquee, .config-summary, .hero-showcase, .news-spotlight";
+  /* Cursor petal trail inside hero & visual zones (no cursor circle!) */
+  var TRAIL_ZONES = ".hero-stage, .page-intro, .world-tile, .news-photo, .marquee, .config-summary, .hero-showcase, .news-spotlight, .signature-card, .craft-card";
   var lastTrail = { x: 0, y: 0, t: 0 };
 
   window.addEventListener("pointermove", function (e) {
@@ -370,15 +510,15 @@
     var now = performance.now();
     var dx = e.clientX - lastTrail.x;
     var dy = e.clientY - lastTrail.y;
-    if (dx * dx + dy * dy > 700 && now - lastTrail.t > 42) {
+    if (dx * dx + dy * dy > 650 && now - lastTrail.t > 38) {
       var zone = e.target && e.target.closest ? e.target.closest(TRAIL_ZONES) : null;
       if (zone) {
         spawnFx(e.clientX, e.clientY, {
-          vx: rand(-0.5, 0.5) - dx * 0.01,
-          vy: rand(-0.6, 0.1),
-          g: 0.03,
-          size: rand(7, 12),
-          alpha: 0.55,
+          vx: rand(-0.6, 0.6) - dx * 0.012,
+          vy: rand(-0.7, 0.15),
+          g: 0.032,
+          size: rand(8, 14),
+          alpha: 0.62,
           decay: rand(0.011, 0.018),
         });
       }
@@ -396,7 +536,7 @@
 
   /* Click bursts on primary interactions */
   document.addEventListener("click", function (e) {
-    var t = e.target.closest(".btn-primary, .nav-cta, .stamp-btn, .choice-chip, .filter-pill, .world-tile, .tile-cta, .copy-chip");
+    var t = e.target.closest(".btn-primary, .nav-cta, .stamp-btn, .choice-chip, .filter-pill, .world-tile, .tile-cta, .copy-chip, .mood-pill");
     if (!t) return;
     var x = e.clientX, y = e.clientY;
     if (!x && !y) {
@@ -405,7 +545,7 @@
       y = r.top + r.height / 2;
     }
     var strong = t.classList.contains("stamp-reward") || t.classList.contains("btn-primary");
-    burst(x, y, strong ? 18 : 10, strong);
+    burst(x, y, strong ? 20 : 12, strong);
   });
 
   window.addEventListener("scroll", function () {
@@ -415,16 +555,17 @@
   }, { passive: true });
 
   /* ------------------------------------------------------------------
-     7. Parallax targets
+     10. Parallax targets
      ------------------------------------------------------------------ */
   var parallaxDirty = true;
   var PARALLAX = [
-    [".hero-showcase img", 30],
-    [".hero-showcase .steam", 30],
-    [".world-tile-bg img", 26],
-    [".news-photo img", 28],
-    [".hero-watermark", -60],
-    [".hero-floating-badge", -12],
+    [".hero-showcase img", 28],
+    [".hero-showcase .steam", 28],
+    [".world-tile-bg img", 24],
+    [".news-photo img", 26],
+    [".hero-watermark", -55],
+    [".hero-floating-badge", -10],
+    [".botanical-sprig", -24],
   ];
   var parallaxEls = [];
   PARALLAX.forEach(function (def) {
@@ -436,6 +577,7 @@
   function updateParallax() {
     for (var i = 0; i < parallaxEls.length; i++) {
       var item = parallaxEls[i];
+      if (!item.box) continue;
       var r = item.box.getBoundingClientRect();
       if (r.bottom < -100 || r.top > H + 100) continue;
       var center = r.top + r.height / 2;
@@ -445,7 +587,7 @@
   }
 
   /* ------------------------------------------------------------------
-     8. Scroll-velocity marquee
+     11. Scroll-velocity marquee
      ------------------------------------------------------------------ */
   var marquees = [];
   document.querySelectorAll("[data-marquee]").forEach(function (track) {
@@ -462,7 +604,7 @@
     for (var i = 0; i < marquees.length; i++) {
       var m = marquees[i];
       if (!m.gw) continue;
-      var speed = (0.7 + Math.min(14, Math.abs(smoothVel)) * 0.32) * dt;
+      var speed = (0.75 + Math.min(14, Math.abs(smoothVel)) * 0.34) * dt;
       var push = smoothVel >= 0 ? 1 : -1;
       m.x -= speed * m.dir * push;
       if (m.x <= -m.gw) m.x += m.gw;
@@ -474,17 +616,17 @@
   }
 
   /* ------------------------------------------------------------------
-     9. 3D tilt + spotlight cards and magnetic buttons (desktop)
+     12. 3D tilt + spotlight cards and magnetic buttons (desktop)
      ------------------------------------------------------------------ */
   if (finePointer) {
-    document.querySelectorAll(".world-tile, .widget-card, .gallery-card, .loyalty-card, .config-summary, .contact-card").forEach(function (el) {
+    document.querySelectorAll(".world-tile, .widget-card, .gallery-card, .loyalty-card, .config-summary, .contact-card, .signature-card, .craft-step").forEach(function (el) {
       el.classList.add("tilt");
       el.addEventListener("pointerenter", function () { el.classList.add("is-tilting"); });
       el.addEventListener("pointermove", function (e) {
         var r = el.getBoundingClientRect();
         var px = (e.clientX - r.left) / r.width;
         var py = (e.clientY - r.top) / r.height;
-        var strength = el.classList.contains("gallery-card") || el.classList.contains("world-tile") ? 1 : 0.55;
+        var strength = el.classList.contains("gallery-card") || el.classList.contains("world-tile") || el.classList.contains("signature-card") ? 1 : 0.55;
         el.style.setProperty("--rx", ((0.5 - py) * 7 * strength).toFixed(2) + "deg");
         el.style.setProperty("--ry", ((px - 0.5) * 9 * strength).toFixed(2) + "deg");
         el.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
@@ -503,7 +645,7 @@
         var r = btn.getBoundingClientRect();
         var dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
         var dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
-        btn.style.translate = (dx * 7).toFixed(1) + "px " + (dy * 5).toFixed(1) + "px";
+        btn.style.translate = (dx * 6).toFixed(1) + "px " + (dy * 4).toFixed(1) + "px";
       });
       btn.addEventListener("pointerleave", function () {
         btn.style.translate = "0 0";
@@ -512,31 +654,7 @@
   }
 
   /* ------------------------------------------------------------------
-     10. Blend-mode cursor ring
-     ------------------------------------------------------------------ */
-  var ring = null;
-  var ringPos = { x: -100, y: -100 };
-  if (finePointer) {
-    ring = document.createElement("div");
-    ring.className = "cursor-ring";
-    ring.setAttribute("aria-hidden", "true");
-    body.appendChild(ring);
-
-    document.addEventListener("pointerover", function (e) {
-      var t = e.target;
-      if (!t || !t.closest) return;
-      var view = t.closest(".gallery-card, .hero-showcase");
-      var hover = t.closest("a, button, select, input, textarea, label, [data-map-embed]");
-      ring.classList.toggle("is-view", !!view);
-      ring.classList.toggle("is-hover", !view && !!hover);
-      ring.textContent = view ? (view.classList.contains("hero-showcase") ? "Kawonia" : "Zobacz") : "";
-    });
-    document.addEventListener("pointerdown", function () { ring.classList.add("is-down"); });
-    document.addEventListener("pointerup", function () { ring.classList.remove("is-down"); });
-  }
-
-  /* ------------------------------------------------------------------
-     11. Main loop
+     13. Main animation loop (Zero cursor circle)
      ------------------------------------------------------------------ */
   var last = performance.now();
 
@@ -546,8 +664,8 @@
     var sd = pendingScroll;
     pendingScroll = 0;
     smoothVel += (sd - smoothVel) * 0.14;
+    var wind = Math.sin(now * 0.00045) * 0.22;
 
-    // Ambient petals & beans
     actx.clearRect(0, 0, W, H);
     for (var i = 0; i < ambient.length; i++) {
       var p = ambient[i];
@@ -555,19 +673,19 @@
       p.flip += p.vflip * dt;
       p.rot += (p.vr + p.spin) * dt;
       p.spin *= 0.96;
-      p.x += (p.vx + Math.sin(p.phase) * p.sway * 0.5) * dt * p.z;
-      p.y += p.vy * dt * p.z - sd * 0.38 * p.z;
+      p.x += (p.vx + wind + Math.sin(p.phase) * p.sway * 0.55) * dt * p.z;
+      p.y += p.vy * dt * p.z - sd * 0.4 * p.z;
 
       if (mouse.active) {
         var dx = p.x - mouse.x;
         var dy = p.y - mouse.y;
         var d2 = dx * dx + dy * dy;
-        if (d2 < 22500 && d2 > 1) {
+        if (d2 < 26000 && d2 > 1) {
           var d = Math.sqrt(d2);
-          var f = (1 - d / 150) * 2.6 * dt;
+          var f = (1 - d / 162) * 3.0 * dt;
           p.x += (dx / d) * f;
           p.y += (dy / d) * f;
-          p.spin += (dx > 0 ? 1 : -1) * 0.004 * f;
+          p.spin += (dx > 0 ? 1 : -1) * 0.005 * f;
         }
       }
 
@@ -582,7 +700,6 @@
       drawShape(actx, p, p.alpha);
     }
 
-    // FX: trail + bursts
     if (fx.length || fxCanvas.dataset.dirty === "1") {
       fctx.clearRect(0, 0, W, H);
       for (var j = fx.length - 1; j >= 0; j--) {
@@ -600,26 +717,12 @@
       fxCanvas.dataset.dirty = fx.length ? "1" : "0";
     }
 
-    // Parallax
     if (sd !== 0 || parallaxDirty) {
       updateParallax();
       parallaxDirty = false;
     }
 
-    // Marquee
     if (marquees.length) updateMarquees(dt);
-
-    // Cursor ring
-    if (ring) {
-      if (mouse.active) {
-        ringPos.x += (mouse.x - ringPos.x) * 0.22;
-        ringPos.y += (mouse.y - ringPos.y) * 0.22;
-        ring.style.transform = "translate3d(" + ringPos.x.toFixed(1) + "px," + ringPos.y.toFixed(1) + "px,0)";
-        ring.classList.add("is-active");
-      } else {
-        ring.classList.remove("is-active");
-      }
-    }
 
     window.requestAnimationFrame(tick);
   }

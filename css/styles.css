@@ -135,13 +135,13 @@ body.theme-green {
 }
 
 .theme-beige .page-bg img {
-  filter: saturate(1.04) contrast(1.02) brightness(0.98) blur(1.5px);
-  animation: bg-breathe 28s ease-in-out infinite alternate;
+  filter: saturate(1.1) contrast(1.04) brightness(0.99) blur(0.6px);
+  animation: bg-breathe 26s ease-in-out infinite alternate;
 }
 
 .theme-green .page-bg img {
-  filter: saturate(1.08) contrast(1.04) brightness(0.62) blur(2px);
-  animation: bg-breathe 28s ease-in-out infinite alternate;
+  filter: saturate(1.14) contrast(1.06) brightness(0.72) blur(0.8px);
+  animation: bg-breathe 26s ease-in-out infinite alternate;
 }
 
 @keyframes bg-breathe {
@@ -153,31 +153,61 @@ body.theme-green {
   }
 }
 
+.page-bg::before {
+  content: "";
+  position: absolute;
+  inset: -20%;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 46% 36% at 24% 28%, rgba(255, 240, 212, 0.36), transparent 72%),
+    radial-gradient(ellipse 42% 34% at 78% 68%, rgba(201, 161, 111, 0.24), transparent 70%);
+  animation: sun-drift 18s ease-in-out infinite alternate;
+}
+
+.theme-green .page-bg::before {
+  background:
+    radial-gradient(ellipse 48% 36% at 22% 24%, rgba(201, 161, 111, 0.2), transparent 72%),
+    radial-gradient(ellipse 42% 34% at 76% 64%, rgba(16, 128, 100, 0.34), transparent 70%);
+}
+
+@keyframes sun-drift {
+  0% {
+    transform: translate3d(-3%, -2%, 0) scale(1);
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(4%, 3%, 0) scale(1.08);
+    opacity: 1;
+  }
+}
+
 .page-bg::after {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 2;
 }
 
 .theme-beige .page-bg::after {
   background:
-    radial-gradient(ellipse 75% 55% at 82% 18%, color-mix(in srgb, var(--color-beige-soft) 36%, transparent), transparent 68%),
+    radial-gradient(ellipse 75% 55% at 82% 18%, color-mix(in srgb, var(--color-beige-soft) 24%, transparent), transparent 68%),
     linear-gradient(
       145deg,
-      color-mix(in srgb, var(--color-beige) 82%, transparent) 0%,
-      color-mix(in srgb, var(--color-beige) 64%, transparent) 55%,
-      color-mix(in srgb, var(--color-beige-deep) 78%, transparent) 100%
+      color-mix(in srgb, var(--color-beige) 70%, transparent) 0%,
+      color-mix(in srgb, var(--color-beige) 48%, transparent) 55%,
+      color-mix(in srgb, var(--color-beige-deep) 66%, transparent) 100%
     );
 }
 
 .theme-green .page-bg::after {
   background:
-    radial-gradient(ellipse 75% 55% at 80% 15%, color-mix(in srgb, var(--color-green) 38%, transparent), transparent 70%),
+    radial-gradient(ellipse 75% 55% at 80% 15%, color-mix(in srgb, var(--color-green) 26%, transparent), transparent 70%),
     linear-gradient(
       155deg,
-      color-mix(in srgb, var(--color-green-deep) 82%, transparent) 0%,
-      color-mix(in srgb, var(--color-green) 68%, transparent) 55%,
-      color-mix(in srgb, var(--color-green-deep) 88%, transparent) 100%
+      color-mix(in srgb, var(--color-green-deep) 74%, transparent) 0%,
+      color-mix(in srgb, var(--color-green) 56%, transparent) 55%,
+      color-mix(in srgb, var(--color-green-deep) 80%, transparent) 100%
     );
 }
 
@@ -1214,7 +1244,7 @@ h3 {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.45rem 0.75rem;
+  gap: 0.35rem 0.5rem;
   padding: 0.78rem 0.65rem;
   margin: 0 -0.65rem;
   border-radius: 0.65rem;
@@ -1244,7 +1274,7 @@ h3 {
 
 .price-list .item-dots {
   flex: 1 1 auto;
-  min-width: 1.5rem;
+  min-width: 0.25rem;
   border-bottom: 1px dotted color-mix(in srgb, currentColor 28%, transparent);
   height: 0;
   align-self: center;
@@ -2093,7 +2123,7 @@ h3 {
    LIVING MOTION LAYER — petals, coffee, steam, reveals, transitions
    ========================================================================== */
 
-/* Canvases & cursor */
+/* Canvases */
 .ambient-canvas,
 .fx-canvas {
   position: fixed;
@@ -2109,69 +2139,6 @@ h3 {
 
 .fx-canvas {
   z-index: 70;
-}
-
-.cursor-ring {
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: 38px;
-  height: 38px;
-  margin: -19px 0 0 -19px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, 0.95);
-  mix-blend-mode: difference;
-  pointer-events: none;
-  z-index: 400;
-  opacity: 0;
-  display: grid;
-  place-items: center;
-  font-size: 0.66rem;
-  font-weight: 800;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #000;
-  transition:
-    width 0.4s var(--ease-out),
-    height 0.4s var(--ease-out),
-    margin 0.4s var(--ease-out),
-    opacity 0.3s ease,
-    background-color 0.3s ease,
-    border-color 0.3s ease;
-}
-
-.cursor-ring.is-active {
-  opacity: 1;
-}
-
-.cursor-ring.is-hover {
-  width: 60px;
-  height: 60px;
-  margin: -30px 0 0 -30px;
-  background: rgba(255, 255, 255, 0.14);
-}
-
-.cursor-ring.is-view {
-  width: 92px;
-  height: 92px;
-  margin: -46px 0 0 -46px;
-  mix-blend-mode: normal;
-  background: var(--color-green-deep);
-  border-color: var(--color-beige);
-  color: var(--color-beige);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
-}
-
-.theme-green .cursor-ring.is-view {
-  background: var(--color-beige);
-  border-color: var(--color-green-deep);
-  color: var(--color-green-deep);
-}
-
-.cursor-ring.is-down {
-  width: 28px;
-  height: 28px;
-  margin: -14px 0 0 -14px;
 }
 
 /* Branded page veil (enter on load, cover on leave) */
@@ -2563,7 +2530,8 @@ body::after {
   isolation: isolate;
 }
 
-.page-intro {
+.page-intro,
+.news-spotlight {
   overflow: hidden;
 }
 
@@ -2740,5 +2708,378 @@ body::after {
 
   .steam {
     display: none;
+  }
+}
+
+
+/* ==========================================================================
+   SENSORY & BOTANICAL STORYTELLING ELEMENTS
+   ========================================================================== */
+
+/* Swaying Botanical Corner Sprigs */
+.botanical-sprig {
+  position: absolute;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.16;
+  color: currentColor;
+  transform-origin: bottom right;
+  animation: leaf-sway 9s ease-in-out infinite alternate;
+}
+
+.botanical-sprig--tl {
+  top: -1rem;
+  left: -1.5rem;
+  width: 11rem;
+  transform-origin: top left;
+}
+
+.botanical-sprig--br {
+  right: -1rem;
+  bottom: -1rem;
+  width: 12rem;
+  animation-delay: -3.5s;
+}
+
+@keyframes leaf-sway {
+  0% {
+    transform: rotate(-3deg) translateY(0);
+  }
+  100% {
+    transform: rotate(3.5deg) translateY(-4px);
+  }
+}
+
+/* Live Atmosphere Mood Switcher */
+.mood-switcher {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, currentColor 7%, transparent);
+  border: 1px solid var(--surface-border);
+  margin-bottom: 1.25rem;
+  width: fit-content;
+}
+
+.mood-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease, transform 0.2s ease;
+}
+
+.mood-pill:hover {
+  transform: translateY(-1px);
+}
+
+.mood-pill.is-active {
+  background: var(--color-green);
+  color: var(--color-beige);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--color-green) 24%, transparent);
+}
+
+.theme-green .mood-pill.is-active {
+  background: var(--color-beige);
+  color: var(--color-green);
+}
+
+/* Floating Sensory Aroma Chip on Hero Image */
+.hero-aroma-chip {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.52rem 0.95rem;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-beige-soft) 88%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--color-green);
+  font-size: 0.82rem;
+  font-weight: 700;
+  border: 1px solid color-mix(in srgb, var(--color-green) 16%, transparent);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.16);
+  animation: float-gentle 5.5s ease-in-out infinite alternate;
+}
+
+.hero-aroma-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--color-gold);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-gold) 28%, transparent);
+}
+
+@keyframes float-gentle {
+  from {
+    transform: translateY(0px);
+  }
+  to {
+    transform: translateY(-6px);
+  }
+}
+
+/* Animated Stats / Highlights Strip */
+.stats-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+}
+
+@media (min-width: 780px) {
+  .stats-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.stat-tile {
+  padding: 1.25rem 1.35rem;
+  border-radius: var(--radius);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.stat-tile:hover {
+  transform: translateY(-4px);
+}
+
+.stat-number {
+  font-size: clamp(1.9rem, 3.6vw, 2.55rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-label {
+  font-size: 0.88rem;
+  font-weight: 600;
+  opacity: 0.82;
+}
+
+/* Animated Craft / Story Section with Line-Draw Botanical Vine */
+.story-section {
+  position: relative;
+}
+
+.craft-wrapper {
+  position: relative;
+}
+
+.craft-connector {
+  display: none;
+}
+
+@media (min-width: 840px) {
+  .craft-connector {
+    display: block;
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    top: 3.1rem;
+    height: 3.5rem;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .craft-connector path {
+    fill: none;
+    stroke: var(--color-gold);
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    opacity: 0.65;
+    transition: stroke-dashoffset 2s var(--ease-out);
+  }
+
+  .craft-connector.is-drawn path {
+    stroke-dashoffset: 0;
+  }
+}
+
+.craft-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 840px) {
+  .craft-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.craft-step {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.craft-step-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.craft-step-num {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.95rem;
+  background: var(--color-green);
+  color: var(--color-beige);
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--color-green) 24%, transparent);
+}
+
+.theme-green .craft-step-num {
+  background: var(--color-beige);
+  color: var(--color-green);
+}
+
+.craft-step-thumb {
+  border-radius: 0.95rem;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+}
+
+.craft-step-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.craft-step:hover .craft-step-thumb img {
+  transform: scale(1.06);
+}
+
+/* Signature Photo Strip (Kawiarnia) & Live Hover Preview */
+.signature-strip {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 1.75rem;
+}
+
+@media (min-width: 820px) {
+  .signature-strip {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.signature-card {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--surface-border);
+  box-shadow: 0 12px 30px color-mix(in srgb, #000 12%, transparent);
+}
+
+.signature-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.65s var(--ease-out);
+}
+
+.signature-card:hover img {
+  transform: scale(1.07);
+}
+
+.signature-card-cap {
+  padding: 0.7rem 0.9rem;
+  background: var(--surface-glass-strong);
+  backdrop-filter: blur(12px);
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.menu-layout-split {
+  display: grid;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (min-width: 980px) {
+  .menu-layout-split {
+    grid-template-columns: minmax(0, 1.55fr) minmax(16.5rem, 0.6fr);
+  }
+
+  .menu-layout-split .menu-grid {
+    gap: 2rem;
+  }
+}
+
+.menu-preview-card {
+  position: sticky;
+  top: 5.5rem;
+  padding: 1.15rem;
+  transition: transform 0.35s var(--ease-out);
+}
+
+.menu-preview-card.is-updated {
+  transform: scale(1.02);
+}
+
+.menu-preview-card img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 0.9rem;
+  margin-bottom: 0.85rem;
+}
+
+/* Configurator Live Visual Preview */
+.config-preview-box {
+  border-radius: 0.95rem;
+  overflow: hidden;
+  margin-bottom: 0.95rem;
+  border: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.config-preview-box img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: opacity 0.25s ease, transform 0.5s var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-bg::before,
+  .botanical-sprig,
+  .hero-aroma-chip {
+    animation: none !important;
+  }
+
+  .craft-connector path {
+    stroke-dashoffset: 0 !important;
+    transition: none !important;
   }
 }

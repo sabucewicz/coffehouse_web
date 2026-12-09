@@ -103,7 +103,7 @@
         "items": [
           { "name": "Herbata liściasta", "price": "10 zł", "note": "Wybór smaków sezonowych i klasycznych.", "tag": "" },
           { "name": "Kakao", "price": "12 zł", "note": "", "tag": "" },
-          { "name": "On Lemon / Icebata / napój dnia", "price": "12 zł", "note": "Naturalne lemoniady oraz autorskie kompozycje mrożone.", "tag": "Sezonowe" },
+          { "name": "On Lemon / Icebata", "price": "12 zł", "note": "Lemoniady rzemieślnicze i napój dnia.", "tag": "Sezonowe" },
           { "name": "Woda", "price": "6 zł", "note": "", "tag": "" }
         ]
       },
@@ -186,7 +186,7 @@
       { "id": "gal-6", "src": "images/galeria/kompozycja-bursztynowe-roze.jpg", "alt": "Kompozycja z bursztynowych róż i eukaliptusa", "caption": "Bursztynowe róże i eukaliptus", "category": "kwiaty" },
       { "id": "gal-7", "src": "images/galeria/kompozycja-dalie.jpg", "alt": "Jesienna kompozycja z daliami i liśćmi", "caption": "Kompozycja z daliami", "category": "kwiaty" },
       { "id": "gal-8", "src": "images/galeria/kompozycja-kale-biale.jpg", "alt": "Kompozycja z fioletowymi kalami i kremowymi różami", "caption": "Kale i kremowe róże", "category": "kwiaty" },
-      { "id": "gal-9", "src": "images/galeria/wieniec-kremowe-roze.jpg", "alt": "Wieniec z mchu i jasnych róż", "caption": "Wieniec na mchu z różami", "category": "kwiaty" },
+      { "id": "gal-9", "src": "images/galeria/wieniec-kremowe-roze.jpg", "alt": "Kompozycja z czerwonymi daliami i eukaliptusem", "caption": "Czerwone dalie i eukaliptus", "category": "kwiaty" },
       { "id": "gal-10", "src": "images/galeria/wieniec-protea-mech.jpg", "alt": "Wieniec z proteą i kwiatami na mchu", "caption": "Protea i jesienne kwiaty", "category": "kwiaty" },
       { "id": "gal-11", "src": "images/galeria/wieniec-czerwone-roze.jpg", "alt": "Wieniec z czerwonymi różami na mchu", "caption": "Klasyczna czerwień na mchu", "category": "kwiaty" },
       { "id": "gal-12", "src": "images/galeria/sukulenty-doniczka.jpg", "alt": "Sukulenty w ceramicznej osłonce", "caption": "Sukulenty w ceramice", "category": "kwiaty" }

@@ -94,12 +94,25 @@
   <main id="main" class="site-main">
     <section class="hero-stage" aria-labelledby="hero-heading">
       <div class="hero-card glass-panel">
+        <svg class="botanical-sprig botanical-sprig--tl" viewBox="0 0 180 180" aria-hidden="true">
+          <path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M12 8 C42 46, 86 92, 138 148"/>
+          <ellipse cx="48" cy="28" rx="18" ry="10" transform="rotate(-22 48 28)" fill="currentColor"/>
+          <ellipse cx="34" cy="64" rx="16" ry="9" transform="rotate(34 34 64)" fill="currentColor"/>
+          <ellipse cx="82" cy="66" rx="20" ry="11" transform="rotate(-20 82 66)" fill="currentColor"/>
+          <ellipse cx="70" cy="106" rx="17" ry="10" transform="rotate(30 70 106)" fill="currentColor"/>
+          <ellipse cx="116" cy="108" rx="19" ry="10" transform="rotate(-18 116 108)" fill="currentColor"/>
+        </svg>
         <img class="hero-watermark" src="images/logo.svg" alt="" aria-hidden="true">
         <p class="eyebrow">
           <img class="eyebrow-icon" src="images/logo.svg" alt="" aria-hidden="true">
           <span data-cms="home.eyebrow">Kawiarnia Florystyczna · Mysłowice</span>
         </p>
         <img class="hero-wordmark" src="images/wordmark-green.svg" alt="Kawonia" width="248" height="45">
+        <div class="mood-switcher" data-mood-switcher role="group" aria-label="Zmień nastrój tła strony">
+          <button type="button" class="mood-pill is-active" data-mood-bg="images/bg-cafe.jpg" data-mood-note="Poranna kawa i ciepłe światło" aria-pressed="true">Kawa</button>
+          <button type="button" class="mood-pill" data-mood-bg="images/bg-florist.jpg" data-mood-note="Świeże kwiaty w pracowni" aria-pressed="false">Kwiaty</button>
+          <button type="button" class="mood-pill" data-mood-bg="images/aktualnosci/kwiaty-kawa-zielone.jpg" data-mood-note="Jesienne kompozycje &amp; latte" aria-pressed="false">Sezon</button>
+        </div>
         <h1 id="hero-heading" data-cms="home.title">Kawa i kwiaty pod jednym dachem</h1>
         <p class="lead" data-cms="home.lead">Spokojna kawiarnia na poranne espresso oraz pracownia florystyczna z bukietami na każdą okazję. Zatrzymaj się na chwilę lub zabierz bukiet do domu.</p>
 
@@ -133,6 +146,10 @@
           width="900"
           height="1200"
           loading="eager">
+        <div class="hero-aroma-chip" aria-hidden="true">
+          <span class="hero-aroma-dot"></span>
+          <span data-mood-caption>Poranna kawa i ciepłe światło</span>
+        </div>
         <svg class="steam" viewBox="0 0 120 180" aria-hidden="true">
           <path d="M34 165 C22 132, 46 105, 32 72 C20 44, 42 22, 34 6"/>
           <path d="M62 170 C74 134, 48 106, 64 70 C76 42, 54 20, 62 4"/>
@@ -194,6 +211,79 @@
         </div>
       </div>
     </div>
+
+    <section class="stats-strip reveal" aria-label="Kawonia w liczbach">
+      <div class="stat-tile glass-panel">
+        <span class="stat-number" data-count-to="2">2</span>
+        <span class="stat-label">Strefy pod jednym dachem</span>
+      </div>
+      <div class="stat-tile glass-panel">
+        <span class="stat-number" data-count-to="50" data-count-prefix="−" data-count-suffix="%">−50%</span>
+        <span class="stat-label">Zniżki na piątą kawę</span>
+      </div>
+      <div class="stat-tile glass-panel">
+        <span class="stat-number" data-count-to="10" data-count-suffix=".">10.</span>
+        <span class="stat-label">Kawa całkowicie gratis</span>
+      </div>
+      <div class="stat-tile glass-panel">
+        <span class="stat-number" data-count-to="100" data-count-suffix="%">100%</span>
+        <span class="stat-label">Świeżych kwiatów i wypieków</span>
+      </div>
+    </section>
+
+    <section class="section story-section reveal" aria-labelledby="craft-heading">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">Rytuał każdego dnia</p>
+          <h2 id="craft-heading">Od ziarna i łodygi do stolika</h2>
+        </div>
+        <a class="btn btn-ghost btn-sm" href="rezerwacja/">Zarezerwuj wizytę</a>
+      </div>
+
+      <div class="craft-wrapper">
+        <svg class="craft-connector" viewBox="0 0 1000 80" preserveAspectRatio="none" data-draw-svg aria-hidden="true">
+          <path d="M40 42 C 220 4, 340 76, 500 40 C 660 4, 780 76, 960 40"/>
+        </svg>
+
+        <div class="craft-grid">
+          <article class="craft-step glass-panel">
+            <div class="craft-step-head">
+              <span class="craft-step-num">01</span>
+              <img src="images/icon-kawa.svg" alt="" width="26" height="28" aria-hidden="true">
+            </div>
+            <div class="craft-step-thumb">
+              <img src="images/galeria/kubki-kawonia.jpg" alt="Kubki Kawonii na wynos" width="600" height="375" loading="lazy">
+            </div>
+            <h3>Świeżo parzona kawa</h3>
+            <p style="margin:0;opacity:0.86">Rano mielimy ziarna pod espresso, spieniamy aksamitne latte i serwujemy w lokalu albo w charakterystycznych kubkach na wynos.</p>
+          </article>
+
+          <article class="craft-step glass-panel">
+            <div class="craft-step-head">
+              <span class="craft-step-num">02</span>
+              <img src="images/logo.svg" alt="" width="28" height="27" aria-hidden="true">
+            </div>
+            <div class="craft-step-thumb">
+              <img src="images/galeria/mini-tartaletki.jpg" alt="Domowe mini tartaletki" width="600" height="375" loading="lazy">
+            </div>
+            <h3>Domowe tarty i słodkości</h3>
+            <p style="margin:0;opacity:0.86">Mini tartaletki z borówkami i truskawkami, serniki oraz przekąski na słono — dopasowane do sezonu i smaku kawy.</p>
+          </article>
+
+          <article class="craft-step glass-panel">
+            <div class="craft-step-head">
+              <span class="craft-step-num">03</span>
+              <img src="images/icon-kwiat.svg" alt="" width="28" height="27" aria-hidden="true">
+            </div>
+            <div class="craft-step-thumb">
+              <img src="images/galeria/kompozycja-bursztynowe-roze.jpg" alt="Kompozycja z róż i eukaliptusa" width="600" height="375" loading="lazy">
+            </div>
+            <h3>Bukiety prosto ze stołu</h3>
+            <p style="margin:0;opacity:0.86">Obok sali kawiarnianej układamy bukiety, flowerboxy i wieńce z żywych oraz suszonych roślin — gotowe lub na zamówienie.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
     <section class="section reveal" aria-labelledby="worlds-heading">
       <div class="section-header">
@@ -324,8 +414,8 @@
           <figcaption><span>Kawa na tarasie</span><span class="gallery-card-tag">Klimat</span></figcaption>
         </figure>
         <figure class="gallery-card" data-category="kwiaty" tabindex="0">
-          <img src="images/galeria/wieniec-kremowe-roze.jpg" alt="Wieniec na mchu z jasnymi różami" width="600" height="750" loading="lazy">
-          <figcaption><span>Wieniec z jasnych róż</span><span class="gallery-card-tag">Kwiaciarnia</span></figcaption>
+          <img src="images/galeria/wieniec-kremowe-roze.jpg" alt="Kompozycja z czerwonymi daliami i eukaliptusem" width="600" height="750" loading="lazy">
+          <figcaption><span>Czerwone dalie i eukaliptus</span><span class="gallery-card-tag">Kwiaciarnia</span></figcaption>
         </figure>
       </div>
     </section>

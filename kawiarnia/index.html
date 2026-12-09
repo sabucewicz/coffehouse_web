@@ -55,6 +55,14 @@
 
   <main id="main" class="site-main">
     <header class="page-intro glass-panel">
+      <svg class="botanical-sprig botanical-sprig--br" viewBox="0 0 180 180" aria-hidden="true">
+        <path fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" d="M168 172 C136 132, 96 86, 42 32"/>
+        <ellipse cx="132" cy="146" rx="18" ry="10" transform="rotate(-22 132 146)" fill="currentColor"/>
+        <ellipse cx="144" cy="112" rx="16" ry="9" transform="rotate(34 144 112)" fill="currentColor"/>
+        <ellipse cx="98" cy="110" rx="20" ry="11" transform="rotate(-20 98 110)" fill="currentColor"/>
+        <ellipse cx="110" cy="70" rx="17" ry="10" transform="rotate(30 110 70)" fill="currentColor"/>
+        <ellipse cx="64" cy="68" rx="19" ry="10" transform="rotate(-18 64 68)" fill="currentColor"/>
+      </svg>
       <p class="eyebrow">
         <img class="eyebrow-icon" src="../images/icon-kawa.svg" alt="" aria-hidden="true">
         <span>Strefa kawiarniana</span>
@@ -67,6 +75,25 @@
       </div>
     </header>
 
+    <section class="signature-strip reveal" aria-label="Dzisiejsze specjały kawiarni">
+      <figure class="signature-card">
+        <img src="../images/galeria/kawa-taras.jpg" alt="Filiżanka espresso i herbaty na tarasie" width="480" height="360" loading="eager">
+        <figcaption class="signature-card-cap">Kawa na stoliku</figcaption>
+      </figure>
+      <figure class="signature-card">
+        <img src="../images/galeria/kubki-kawonia.jpg" alt="Kawa na wynos w kubkach Kawonii" width="480" height="360" loading="eager">
+        <figcaption class="signature-card-cap">Na wynos w kubkach</figcaption>
+      </figure>
+      <figure class="signature-card">
+        <img src="../images/galeria/mini-tartaletki.jpg" alt="Mini tartaletki owocowe" width="480" height="360" loading="eager">
+        <figcaption class="signature-card-cap">Mini tartaletki</figcaption>
+      </figure>
+      <figure class="signature-card">
+        <img src="../images/galeria/tarta-maliny-kokos.jpg" alt="Tarta z owocami i kokosem" width="480" height="360" loading="eager">
+        <figcaption class="signature-card-cap">Tarty owocowe</figcaption>
+      </figure>
+    </section>
+
     <div class="filter-pills" data-menu-filter-bar="#cafe-menu" role="group" aria-label="Filtruj menu kawiarni">
       <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">Wszystko</button>
       <button type="button" class="filter-pill" data-filter="kawa" aria-pressed="false">Kawa</button>
@@ -75,37 +102,38 @@
       <button type="button" class="filter-pill" data-filter="slono" aria-pressed="false">Na słono</button>
     </div>
 
-    <section id="cafe-menu" class="section menu-board glass-panel" aria-labelledby="menu-heading">
+    <div class="menu-layout-split">
+    <section id="cafe-menu" class="section menu-board glass-panel" aria-labelledby="menu-heading" style="margin-bottom:0">
       <h2 id="menu-heading" class="visually-hidden">Menu kawiarni</h2>
       <div class="menu-grid" data-cms-menu="kawiarnia">
         <div>
           <div class="menu-category" data-category="kawa">
             <h2>Kawa</h2>
             <ul class="price-list">
-              <li>
+              <li data-preview-img="images/galeria/kawa-taras.jpg" data-preview-title="Espresso &amp; Klasyka" data-preview-note="Świeżo mielona mieszanka palona pod aksamitną cremę.">
                 <span class="item-name">Espresso</span>
                 <span class="item-dots" aria-hidden="true"></span>
                 <span class="item-price">9 zł</span>
                 <span class="item-note">Klasyczny podwójny lub pojedynczy shot z naszej mieszanki.</span>
               </li>
-              <li>
+              <li data-preview-img="images/galeria/kawa-taras.jpg" data-preview-title="Americano" data-preview-note="Podwójne espresso z gorącą wodą — idealne do długich rozmów.">
                 <span class="item-name">Americano</span>
                 <span class="item-dots" aria-hidden="true"></span>
                 <span class="item-price">11 zł</span>
               </li>
-              <li>
+              <li data-preview-img="images/aktualnosci/kwiaty-kawa-zielone.jpg" data-preview-title="Cappuccino" data-preview-note="Nasz bestseller z kremową mleczną pianką i latte art.">
                 <span class="item-name">Cappuccino</span>
                 <span class="item-tag">Bestseller</span>
                 <span class="item-dots" aria-hidden="true"></span>
                 <span class="item-price">14 zł</span>
                 <span class="item-note">Aksamitna mleczna pianka — dostępne także mleko roślinne.</span>
               </li>
-              <li>
+              <li data-preview-img="images/galeria/kubki-kawonia.jpg" data-preview-title="Latte na miejscu i na wynos" data-preview-note="Podawane w ceramice lub w kubkach z pieczątką Kawonii.">
                 <span class="item-name">Latte</span>
                 <span class="item-dots" aria-hidden="true"></span>
                 <span class="item-price">15 zł</span>
               </li>
-              <li>
+              <li data-preview-img="images/hero-kawonia.jpg" data-preview-title="Flat white" data-preview-note="Podwójne espresso i jedwabista mikropianka.">
                 <span class="item-name">Flat white</span>
                 <span class="item-tag">Polecamy</span>
                 <span class="item-dots" aria-hidden="true"></span>
@@ -133,11 +161,12 @@
                 <span class="item-dots" aria-hidden="true"></span>
                 <span class="item-price">12 zł</span>
               </li>
-              <li>
-                <span class="item-name">On Lemon / Icebata / napój dnia</span>
+              <li data-preview-img="images/galeria/kubki-kawonia.jpg" data-preview-title="On Lemon / Icebata" data-preview-note="Naturalne lemoniady i autorskie napoje sezonowe na zimno.">
+                <span class="item-name">On Lemon / Icebata</span>
                 <span class="item-tag">Sezonowe</span>
                 <span class="item-dots" aria-hidden="true"></span>
                 <span class="item-price">12 zł</span>
+                <span class="item-note">Lemoniady rzemieślnicze i napój dnia.</span>
               </li>
               <li>
                 <span class="item-name">Woda</span>
@@ -152,7 +181,7 @@
           <div class="menu-category" data-category="slodko">
             <h2>Na słodko</h2>
             <ul class="price-list">
-              <li>
+              <li data-preview-img="images/galeria/mini-tartaletki.jpg" data-preview-title="Domowe wypieki" data-preview-note="Kremowy sernik i tartaletki prosto z naszej witryny.">
                 <span class="item-name">Sernik</span>
                 <span class="item-tag">Bestseller</span>
                 <span class="item-dots" aria-hidden="true"></span>
@@ -163,7 +192,7 @@
                 <span class="item-dots" aria-hidden="true"></span>
                 <span class="item-price">14 zł</span>
               </li>
-              <li>
+              <li data-preview-img="images/galeria/tarta-maliny-kokos.jpg" data-preview-title="Tarta owocowa" data-preview-note="Truskawki, borówki, granat i chrupiący kokos na kremie mascarpone.">
                 <span class="item-name">Tarta owocowa / mini tartaletki</span>
                 <span class="item-tag">Hit</span>
                 <span class="item-dots" aria-hidden="true"></span>
@@ -208,7 +237,15 @@
       </div>
     </section>
 
-    <section class="section reveal" aria-labelledby="loyalty-heading">
+    <aside class="menu-preview-card glass-panel" data-menu-preview-card aria-live="polite">
+      <img src="../images/aktualnosci/kwiaty-kawa-zielone.jpg" alt="Podgląd pozycji z menu Kawonii" width="480" height="360">
+      <p class="eyebrow" style="margin-bottom:0.35rem">Podgląd z baru</p>
+      <h3 data-preview-title style="margin-bottom:0.35rem">Cappuccino &amp; Tarty</h3>
+      <p data-preview-note style="margin:0;font-size:0.9rem;opacity:0.86">Najedź na wybraną pozycję z karty po lewej stronie, aby zobaczyć zdjęcie i opis.</p>
+    </aside>
+    </div>
+
+    <section class="section reveal" style="margin-top:2.5rem" aria-labelledby="loyalty-heading">
       <div class="bento-grid">
         <article class="loyalty-card glass-panel bento-span-6" data-loyalty-widget>
           <div class="loyalty-header">
