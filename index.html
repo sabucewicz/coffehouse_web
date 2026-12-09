@@ -133,6 +133,11 @@
           width="900"
           height="1200"
           loading="eager">
+        <svg class="steam" viewBox="0 0 120 180" aria-hidden="true">
+          <path d="M34 165 C22 132, 46 105, 32 72 C20 44, 42 22, 34 6"/>
+          <path d="M62 170 C74 134, 48 106, 64 70 C76 42, 54 20, 62 4"/>
+          <path d="M90 162 C78 128, 100 100, 86 68 C74 42, 94 22, 86 8"/>
+        </svg>
         <figcaption class="hero-floating-badge">
           <div>
             <strong data-cms="home.heroBadgeTitle">Mikołowska 5B, Mysłowice</strong>
@@ -142,6 +147,53 @@
         </figcaption>
       </figure>
     </section>
+
+    <div class="marquee" aria-label="Kawonia w skrócie">
+      <div class="marquee-row">
+        <div class="marquee-track" data-marquee="1">
+          <ul class="marquee-group">
+            <li>Kawa specialty</li>
+            <li class="marquee-icon" aria-hidden="true"></li>
+            <li class="is-outline">Świeże bukiety</li>
+            <li class="marquee-icon is-kawa" aria-hidden="true"></li>
+            <li>Domowe tarty</li>
+            <li class="marquee-icon" aria-hidden="true"></li>
+            <li class="is-outline">Florystyka na okazję</li>
+            <li class="marquee-icon is-kawa" aria-hidden="true"></li>
+          </ul>
+          <ul class="marquee-group" aria-hidden="true">
+            <li>Kawa specialty</li>
+            <li class="marquee-icon"></li>
+            <li class="is-outline">Świeże bukiety</li>
+            <li class="marquee-icon is-kawa"></li>
+            <li>Domowe tarty</li>
+            <li class="marquee-icon"></li>
+            <li class="is-outline">Florystyka na okazję</li>
+            <li class="marquee-icon is-kawa"></li>
+          </ul>
+        </div>
+      </div>
+      <div class="marquee-row marquee-row--alt">
+        <div class="marquee-track" data-marquee="-1">
+          <ul class="marquee-group">
+            <li>Mikołowska 5B · Mysłowice</li>
+            <li class="marquee-icon is-kawa" aria-hidden="true"></li>
+            <li>Piąta kawa −50% · Dziesiąta gratis</li>
+            <li class="marquee-icon" aria-hidden="true"></li>
+            <li>Bukiety · Flowerboxy · Wypieki</li>
+            <li class="marquee-icon is-kawa" aria-hidden="true"></li>
+          </ul>
+          <ul class="marquee-group" aria-hidden="true">
+            <li>Mikołowska 5B · Mysłowice</li>
+            <li class="marquee-icon is-kawa"></li>
+            <li>Piąta kawa −50% · Dziesiąta gratis</li>
+            <li class="marquee-icon"></li>
+            <li>Bukiety · Flowerboxy · Wypieki</li>
+            <li class="marquee-icon is-kawa"></li>
+          </ul>
+        </div>
+      </div>
+    </div>
 
     <section class="section reveal" aria-labelledby="worlds-heading">
       <div class="section-header">
@@ -308,5 +360,6 @@
 
   <script type="module" src="js/firebase-cms.js"></script>
   <script src="js/main.js" defer></script>
+  <script src="js/motion.js" defer></script>
 </body>
 </html>
