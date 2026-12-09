@@ -43,38 +43,72 @@ function resolveAsset(pathOrUrl) {
 }
 
 /* ==========================================================================
-   1. Scroll Progress & Header Elevation + Subtle Background Parallax
+   1. Scroll Progress & Header Elevation + Subtle GPU Background Parallax
    ========================================================================== */
 (function initScrollChrome() {
+  const root = document.documentElement;
   const header = document.querySelector(".site-header");
   const bgImg = document.querySelector(".page-bg img");
+  const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const finePointerQuery = window.matchMedia("(pointer: fine)");
+
   let ticking = false;
+  let docHeight = Math.max(0, root.scrollHeight - window.innerHeight);
+  let lastProgress = "";
+  let lastScrolled = null;
+
+  function measureDocHeight() {
+    docHeight = Math.max(0, root.scrollHeight - window.innerHeight);
+  }
+
+  function applyScrollFrame() {
+    ticking = false;
+    const y = window.scrollY || window.pageYOffset || 0;
+    const progress = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
+    const progressStr = progress.toFixed(4);
+
+    if (progressStr !== lastProgress) {
+      root.style.setProperty("--scroll-p", progressStr);
+      lastProgress = progressStr;
+    }
+
+    if (header) {
+      const scrolled = y > 24;
+      if (scrolled !== lastScrolled) {
+        header.classList.toggle("is-scrolled", scrolled);
+        lastScrolled = scrolled;
+      }
+    }
+
+    if (bgImg && !reduceMotionQuery.matches && finePointerQuery.matches) {
+      const shift = Math.min(34, y * 0.032);
+      bgImg.style.transform = "translate3d(0, -" + shift.toFixed(1) + "px, 0) scale(1.05)";
+    }
+  }
 
   function onScroll() {
     if (ticking) return;
     ticking = true;
-    window.requestAnimationFrame(function () {
-      const y = window.scrollY || window.pageYOffset || 0;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
-
-      document.documentElement.style.setProperty("--scroll-p", progress.toFixed(4));
-
-      if (header) {
-        header.classList.toggle("is-scrolled", y > 24);
-      }
-
-      if (bgImg && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        const shift = Math.min(36, y * 0.045);
-        bgImg.style.setProperty("--bg-shift", "-" + shift.toFixed(1) + "px");
-      }
-
-      ticking = false;
-    });
+    window.requestAnimationFrame(applyScrollFrame);
   }
 
   window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  window.addEventListener("resize", function () {
+    measureDocHeight();
+    onScroll();
+  }, { passive: true });
+  window.addEventListener("load", function () {
+    measureDocHeight();
+    onScroll();
+  }, { once: true });
+
+  if ("ResizeObserver" in window && document.body) {
+    const ro = new ResizeObserver(measureDocHeight);
+    ro.observe(document.body);
+  }
+
+  measureDocHeight();
+  applyScrollFrame();
 })();
 
 /* ==========================================================================
