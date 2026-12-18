@@ -48,6 +48,7 @@ function resolveAsset(pathOrUrl) {
 (function initScrollChrome() {
   const root = document.documentElement;
   const header = document.querySelector(".site-header");
+  const progressBar = document.querySelector(".scroll-progress");
   const bgImg = document.querySelector(".page-bg img");
   const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   const finePointerQuery = window.matchMedia("(pointer: fine)");
@@ -56,6 +57,7 @@ function resolveAsset(pathOrUrl) {
   let docHeight = Math.max(0, root.scrollHeight - window.innerHeight);
   let lastProgress = "";
   let lastScrolled = null;
+  let lastBgShift = "";
 
   function measureDocHeight() {
     docHeight = Math.max(0, root.scrollHeight - window.innerHeight);
@@ -67,8 +69,8 @@ function resolveAsset(pathOrUrl) {
     const progress = docHeight > 0 ? Math.min(1, Math.max(0, y / docHeight)) : 0;
     const progressStr = progress.toFixed(4);
 
-    if (progressStr !== lastProgress) {
-      root.style.setProperty("--scroll-p", progressStr);
+    if (progressBar && progressStr !== lastProgress) {
+      progressBar.style.transform = "scaleX(" + progressStr + ")";
       lastProgress = progressStr;
     }
 
@@ -81,8 +83,11 @@ function resolveAsset(pathOrUrl) {
     }
 
     if (bgImg && !reduceMotionQuery.matches && finePointerQuery.matches) {
-      const shift = Math.min(34, y * 0.032);
-      bgImg.style.transform = "translate3d(0, -" + shift.toFixed(1) + "px, 0) scale(1.05)";
+      const shiftStr = Math.min(34, y * 0.032).toFixed(1);
+      if (shiftStr !== lastBgShift) {
+        bgImg.style.transform = "translate3d(0, -" + shiftStr + "px, 0) scale(1.05)";
+        lastBgShift = shiftStr;
+      }
     }
   }
 
@@ -835,7 +840,7 @@ initMenuFilters();
         observer.unobserve(entry.target);
       });
     },
-    { threshold: 0.08, rootMargin: "0px 0px -4% 0px" }
+    { threshold: 0.02, rootMargin: "100px 0px 80px 0px" }
   );
 
   targets.forEach(function (el, idx) {

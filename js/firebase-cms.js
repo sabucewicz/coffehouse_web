@@ -236,6 +236,7 @@ function renderGalleryFromCms(items) {
     img.width = 600;
     img.height = 750;
     img.loading = "lazy";
+    img.decoding = "async";
     fig.appendChild(img);
 
     const cap = document.createElement("figcaption");
